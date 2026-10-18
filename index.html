@@ -119,6 +119,8 @@
   .f-nav a::after,.f-footer a::after{content:"";position:absolute;inset:-13px -6px;}
   .f-nav a:hover{opacity:1;}
   .f-nav .on{display:inline-flex;align-items:center;gap:7px;opacity:1;}
+  .f-lang{position:absolute;z-index:3;top:clamp(14px,2.4vw,30px);right:clamp(16px,4vw,48px);font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:var(--paper);text-decoration:none;padding:12px 10px;margin:-12px -10px;opacity:.82;}
+  .f-lang:hover,.f-lang:focus-visible{opacity:1;}
   .f-nav .on::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paper);}
   @media (max-width:520px){
     .f-nav{display:grid;grid-template-columns:repeat(6,1fr);row-gap:12px;}
@@ -352,6 +354,7 @@
     <div class="f-veil"></div>
     <h1 class="sr-only">Иван Макогон — архитектор</h1>
     <p class="f-name f-name-top" aria-hidden="true">Иван</p>
+    <a class="f-lang" data-lang-switch href="?lang=en" lang="en">EN</a>
     <nav class="f-nav">
       <a class="on" href="#f-archive">Работы</a>
       <a href="#f-about">Об авторе</a>
@@ -574,6 +577,53 @@
 (function(){
   "use strict";
 
+  // ---------- language ----------
+  // Russian by default, English on request: ?lang=en|ru, else the last choice kept in the browser (the generator at
+  // experiments/pattern/ keeps it under the same key). Every Russian string of the page has its English twin here.
+  var EN = {"Иван Макогон — архитектор": "Ivan Makogon — architect", "Иван Макогон — архитектор. Архив работ: жилые комплексы, медицинские и общественные здания, конкурсы и визуализации.": "Ivan Makogon — architect. Archive of work: residential complexes, medical and public buildings, competitions and visualisations.", "К архиву работ": "To the archive", "Barcelona 2051 — пористая структура над городом, вид с воздуха": "Barcelona 2051 — a porous structure above the city, aerial view", "Иван": "Ivan", "Работы": "Work", "Об авторе": "About", "Резюме": "Resume", "Генератор планировок": "Plan generator", "Связаться": "Contact", "Макогон": "Makogon", "Архив работ": "Archive of work", "Архив работ.": "Archive of work.", "В основном творческие работы для конкурсов и архитектурных бюро. Проектную и рабочую документацию присылаю по запросу. Нажмите на название проекта, чтобы раскрыть его материалы.": "Mostly creative work for competitions and architectural firms. Design and working documentation available on request. Click a project title to expand its materials.", "Порядок записей": "Entry order", "Порядок": "Order", "Сначала новые": "Newest first", "Сначала старые": "Oldest first", "По типу работы": "By type of work", "Запись вида 2025–26 означает, что работа шла два года.": "An entry such as 2025–26 means the work ran for two years.", "Резюме — Иван Макогон, ведущий архитектор.pdf": "Resume — Ivan Makogon, lead architect.pdf", "Скачать PDF ↓": "Download PDF ↓", "Ведущий архитектор.": "Lead architect.", "Тбилиси, работаю удалённо, готов к редким командировкам. От проектной и рабочей документации до концепций, визуализации и собственных инструментов на базе ИИ.": "Tbilisi, working remotely, open to occasional business trips. From design and working documentation to concepts, visualisation and my own AI-based tools.", "Опыт работы": "Work experience", "январь 2025 —": "January 2025 —", "настоящее время": "present", "Главный архитектор,": "Chief architect,", ", Тбилиси": ", Tbilisi", "Концепция и рабочая документация жилых модулей Bertha Village, Кипр: типология жилых единиц, планировки, разрезы и фасады, конструктивные узлы, фасадные и кровельные решения, доступная среда, интерьеры. Координация с конструкторами и MEP, генплан и благоустройство, выпуск BIM/IFC-документации.": "Concept and working documentation for the Bertha Village residential modules, Cyprus: unit typology, plans, sections and elevations, structural details, facade and roof solutions, accessibility, interiors. Coordination with structural and MEP engineers, site plan and landscaping, issue of BIM/IFC documentation.", "июнь 2023 — май 2024": "June 2023 — May 2024", "1 год": "1 year", "Ведущий архитектор,": "Lead architect,", "Разработка рабочей документации.": "Working documentation development.", "июнь 2022 — май 2023": "June 2022 — May 2023", "Рабочая документация ЖК «Измайловский» для ЛСР, Санкт-Петербург.": "Working documentation for the Izmailovsky residential complex for LSR Group, Saint Petersburg.", "февраль 2021 — февраль 2022": "February 2021 — February 2022", "ГЭМ": "GEM", "Проектная документация (АР, ОДИ) и рабочая документация, планировочные решения, схемы, спецификации и ведомости, архитектурная визуализация. Взаимодействие с заказчиком и смежными разделами.": "Design documentation (architectural (AR) and accessibility (ODI) sections) and working documentation, planning solutions, diagrams, specifications and schedules, architectural visualisation. Liaison with the client and related sections.", "февраль 2020 — февраль 2021": "February 2020 — February 2021", "Балтинвест Проект": "Baltinvest Project", "Проектная документация (АР, ОДИ, ПЗУ), рабочая документация, планировочные решения, визуализация.": "Design documentation (AR, ODI, site plan (PZU)), working documentation, planning solutions, visualisation.", "март 2017 — июль 2018": "March 2017 — July 2018", "1 год 5 месяцев": "1 year 5 months", ", Санкт-Петербург": ", Saint Petersburg", "Проектная документация (АР, ОДИ, ПЗУ, ТБЭО), рабочая документация, планировочные решения, визуализация.": "Design documentation (AR, ODI, PZU, building safety (TBEO)), working documentation, planning solutions, visualisation.", "январь 2016 — январь 2017": "January 2016 — January 2017", "Европроект Групп": "Evroproekt Group", "Проектная и рабочая документация (АР, ОДИ, ПЗУ, ТБЭО), авторский надзор и акты скрытых работ, визуализация.": "Design and working documentation (AR, ODI, PZU, TBEO), author supervision and covered-works acceptance certificates, visualisation.", "апрель 2013 — май 2015": "April 2013 — May 2015", "2 года 2 месяца": "2 years 2 months", "Архитектор,": "Architect,", "Архитектурная мастерская Цехомского В. В.": "V. V. Tsekhomsky Architectural Studio", "Проектная документация (АР, ОДИ, ПЗУ), корректировка смежных разделов, визуализация. Участие в проектах: ЖК «Старопетергофский», ЖК «SAND», ЖК «Рублёвские предместья», ЖК «На Заречной» в Парголово, многоквартирный дом в Красном Селе, коттеджный посёлок в Лисьем Носу.": "Design documentation (AR, ODI, PZU), coordination of related sections, visualisation. Projects worked on: Staropeterhofsky residential complex, SAND residential complex, Rublyovskie Predmestya residential complex, Na Zarechnoy residential complex in Pargolovo, an apartment building in Krasnoye Selo, a cottage village in Lisy Nos.", "июль 2012 — февраль 2013": "July 2012 — February 2013", "8 месяцев": "8 months", "Архитектурная мастерская Трофимовых": "Trofimov Architectural Studio", "Проектная документация разделов АИ и АР для ЭКСПОФОРУМ; соответствие интерьерных решений нормативам и экологическим стандартам.": "Design documentation for the interior (AI) and architectural (AR) sections for EXPOFORUM; compliance of interior solutions with regulations and environmental standards.", "декабрь 2011 — март 2012": "December 2011 — March 2012", "4 месяца": "4 months", "Сбербанк России": "Sberbank of Russia", ", сектор организации строительства, Иркутск": ", construction organisation unit, Irkutsk", "Эксперт со стороны заказчика.": "Client-side expert.", "май 2011 — сентябрь 2011": "May 2011 — September 2011", "5 месяцев": "5 months", "Архитектор по договору,": "Contract architect,", "Сибирский проектный институт": "Siberian Design Institute", ", Иркутск": ", Irkutsk", "Реконструкция 130-го квартала: рабочие чертежи АР деревянного дома — вновь возводимого памятника деревянной архитектуры под мастерскую художника.": "Reconstruction of Block 130: AR working drawings for a timber house — a newly built monument of wooden architecture, serving as an artist's studio.", "август 2010 — апрель 2011": "August 2010 — April 2011", "9 месяцев": "9 months", "АрхПроект": "ArkhProekt", "Обмеры, обмерочные и рабочие чертежи по реставрации. Диплом II степени в конкурсе по ландшафтному проектированию «Знаки препинания» к 350-летию Иркутска.": "Surveys, measured drawings and working drawings for restoration. Second-degree diploma in the “Punctuation Marks” landscape design competition for Irkutsk's 350th anniversary.", "июнь 2006 — декабрь 2008": "June 2006 — December 2008", "2 года 7 месяцев": "2 years 7 months", "Арх-центр": "Arch-Center", "Начало карьеры. Объёмно-планировочные решения ТРЦ «Фортуна City Mall».": "Start of career. Space-planning solutions for the Fortuna City Mall shopping centre.", "Образование": "Education", "2015 · магистратура": "2015 · master's degree", "Университет ИТМО, Санкт-Петербург — Design of Urban Ecosystems": "ITMO University, Saint Petersburg — Design of Urban Ecosystems", "2010 · специалитет": "2010 · specialist degree", "Иркутский государственный технический университет — архитектурный факультет, архитектор": "Irkutsk State Technical University — Faculty of Architecture, architect", "2017 · курс": "2017 · course", "Информационное моделирование зданий, Stepik / Academia BIM — специалист Revit": "Building Information Modeling, Stepik / Academia BIM — Revit specialist", "Инструменты": "Tools", "Grasshopper — GIS-аналитика, связка с Revit и ArchiCAD, генеративный дизайн, расчёт инсоляции.": "Grasshopper — GIS analytics, links with Revit and ArchiCAD, generative design, solar exposure analysis.", "Языки": "Languages", "Русский — родной": "Russian — native", "Английский — B1": "English — B1", "Ещё": "More", "рабочая документация": "working documentation", "Отдельное портфолио РД →": "Separate working documentation portfolio →", "Открыт к работе": "Open to work", "канал AI Architecture Prompt": "AI Architecture Prompt channel", "Просмотр кадра": "Frame viewer", "Увеличить": "Zoom in", "Закрыть": "Close", "Предыдущий кадр": "Previous frame", "Следующий кадр": "Next frame", "Общий вид, зимние сумерки": "General view, winter dusk", "Рендеры": "Renders", "Двор, вечернее освещение": "Courtyard, evening light", "Коридор входной группы": "Entrance corridor", "Зал ожидания": "Waiting room", "Кабинет врача": "Doctor's office", "Кабинет, зона приёма": "Office, reception area", "Фасад со стороны двора": "Courtyard facade", "Холл, навигация": "Lobby, wayfinding", "Входная группа": "Entrance area", "Коридор отделения": "Ward corridor", "План 1 этажа": "Floor 1 plan", "Планы": "Plans", "План 2 этажа": "Floor 2 plan", "План подземного этажа": "Basement plan", "Конкурсный планшет": "Competition board", "Интерьер, ветвящаяся структура": "Interior, branching structure", "Панорама куполов на закате": "Panorama of domes at sunset", "Комплекс над водой": "Complex over the water", "Интерьер, биолюминесценция": "Interior, bioluminescence", "Фронтальный вид": "Front view", "Общий вид на фоне города": "General view against the city", "Главный фасад, вечернее солнце": "Main facade, evening sun", "Общий вид со двора": "General view from the courtyard", "Дворовый фасад": "Courtyard facade", "Фрагмент фасада": "Facade detail", "Общий вид со двора, Троице-Измайловский собор за домом": "General view from the courtyard, Trinity Izmailovsky Cathedral behind the building", "Визуализации": "Visualisations", "Двор и подъезд к подземной автостоянке": "Courtyard and entrance to the underground parking", "Двор на закате": "Courtyard at sunset", "Вид с высоты: дом в историческом квартале": "Aerial view: the building in a historic quarter", "Терраса на кровле, вид на собор": "Roof terrace, view of the cathedral", "Маркировочный план подземной автостоянки на отм. −4,690": "Marking plan of the underground parking at level −4.690", "Рабочая документация, АР": "Working documentation, AR", "Маркировочный план первого этажа на отм. 0,000 с экспликацией помещений": "Marking plan of the ground floor at level 0.000 with room schedule", "Разрезы 1-1 и 2-2": "Sections 1-1 and 2-2", "Сечения по стенам, фрагменты стен, М 1:50": "Wall sections, wall fragments, 1:50", "Узлы и сечения по кровле, М 1:10–1:25": "Roof details and sections, 1:10–1:25", "Сечения по балконам, узлы": "Balcony sections, details", "Июль 2026": "July 2026", "Ход строительства": "Construction progress", "Август 2026": "August 2026", "Сентябрь 2026": "September 2026", "Общий вид, торцевой фасад с витражом": "General view, end facade with glazing", "Вид с высоты: здание и навесы на участке": "Aerial view: the building and canopies on the site", "Открытый навес вдоль проезда": "Open canopy along the driveway", "Фасады в осях 1–7 и 7–1, М 1:100": "Elevations on axes 1–7 and 7–1, 1:100", "Альбом концептуальных решений": "Concept solutions album", "План на отм. 0.000, М 1:200": "Plan at level 0.000, 1:200", "Разрез 1-1, М 1:100": "Section 1-1, 1:100", "Вариант 1. Деревянный каркас, 9 м": "Option 1. Timber frame, 9 m", "Вариант 2. Каркасно-тентовый, 13 м": "Option 2. Frame-and-tent structure, 13 m", "Вариант 3. Тент активной формы, 8–23 м": "Option 3. Active-form tent, 8–23 m", "Вариант 4. Воздухоопорная оболочка, 15 м": "Option 4. Air-supported shell, 15 m", "Вариант 5. Деревянный каркас и скатная кровля, 8,5 м": "Option 5. Timber frame with pitched roof, 8.5 m", "План первого этажа на отм. 0.000, М 1:300": "Ground floor plan at level 0.000, 1:300", "План": "Plan", "Первый вариант, общий вид": "First option, general view", "Первые варианты домов": "First house options", "Жилые объёмы на опорах, сумерки": "Residential volumes on supports, dusk", "Утверждённый вариант": "Approved option", "Таунхаусы, нумерация из кортена": "Townhouses, Corten steel numbering", "Проход между блоками, вид на горы": "Passage between blocks, view of the mountains", "План первого этажа: мебель и сантехника, М 1:100": "Ground floor plan: furniture and plumbing, 1:100", "Чертежи, жилой блок A": "Drawings, residential block A", "План второго этажа: мебель и сантехника, М 1:100": "First floor plan: furniture and plumbing, 1:100", "Разрез S-01, М 1:100": "Section S-01, 1:100", "Разрез S-02, М 1:100": "Section S-02, 1:100", "Фасады по осям 1–19 и 19–1, М 1:100": "Elevations on axes 1–19 and 19–1, 1:100", "Фасады фрагментов, М 1:50": "Elevation fragments, 1:50", "Гостиная с открытой кухней": "Living room with open kitchen", "Интерьеры": "Interiors", "Гостиная-столовая, обеденная группа у кухни": "Living-dining room, dining area by the kitchen", "Кухня-столовая с барной стойкой, панорамное окно на горы": "Kitchen-dining room with a bar counter, panoramic window facing the mountains", "Кухня-гостиная вечером": "Kitchen-living room in the evening", "Спальня с реечной стеной": "Bedroom with a slatted wall", "Спальня с выходом на террасу": "Bedroom with access to the terrace", "Спальня со встроенным стеллажом": "Bedroom with a built-in shelving unit", "Спальня с раздвижной перегородкой": "Bedroom with a sliding partition", "Спальня с настенным панно": "Bedroom with a wall panel", "Спальня с гардеробной, вечерний вид": "Bedroom with a dressing room, evening view", "Барная зона ресторана": "Restaurant bar area", "Ресторан": "Restaurant", "Обеденный зал на закате": "Dining hall at sunset", "Городской парк, навесы-кроны": "City park, canopy-crowns", "Городской парк, сцена общения": "City park, social stage", "Жители симбиотического города": "Residents of the symbiotic city", "Улица города будущего": "Street of the city of the future", "Общественное пространство": "Public space", "Общественное пространство, ярус": "Public space, tier", "Интерьер квартиры": "Apartment interior", "Небоскрёб, визуализация": "Skyscraper, visualisation", "Главный вход, сумерки": "Main entrance, dusk", "Панорама фасада на закате": "Facade panorama at sunset", "Фрагмент галереи": "Gallery fragment", "Общий вид": "General view", "Вечернее освещение": "Evening lighting", "Ролик · 1280×720 · 21 с": "Video · 1280×720 · 21 s", "Архитектор с 15-летним опытом проектирования. Последние несколько лет активно занимаюсь применением AI, computational design и автоматизации в архитектуре.": "Architect with 15 years of design experience. For the past several years I have worked actively on applying AI, computational design and automation in architecture.", "Проектировал жилые комплексы, медицинские и общественные здания, малоэтажные объекты. Работал как с концепциями, так и с рабочей документацией и координацией проекта.": "I have designed residential complexes, medical and public buildings, and low-rise projects. I have worked on concepts as well as working documentation and project coordination.", "Работаю с LLM и мультимодальными моделями, AI-агентами, Python, API, Rhino/Grasshopper и GIS. Использую AI для исследований, анализа информации и пространственных данных, разработки скриптов, визуализации и автоматизации отдельных этапов архитектурного проектирования.": "I work with LLMs and multimodal models, AI agents, Python, APIs, Rhino/Grasshopper and GIS. I use AI for research, analysis of information and spatial data, script development, visualisation and automation of individual stages of architectural design.", "Развиваю собственный проект Mood2Shop — AI-сервис для архитекторов и дизайнеров, который по изображению или мудборду ищет реальные товары у локальных поставщиков, проверяет результаты и формирует структурированный отчёт. В проекте занимаюсь концепцией и логикой продукта, проектированием многоэтапного AI-пайплайна, прототипированием, тестированием и развитием алгоритмов.": "I am developing my own project, Mood2Shop — an AI service for architects and designers that finds real products from local suppliers from an image or moodboard, verifies the results and produces a structured report. On the project I work on the product concept and logic, design of the multi-stage AI pipeline, prototyping, testing and development of the algorithms.", "Вёл интенсивы по применению AI в архитектуре на образовательной платформе «АртБродский».": "I led intensive courses on applying AI in architecture on the ArtBrodsky educational platform.", "Канал — AI Architecture Prompt": "Channel — AI Architecture Prompt", "Иван Макогон, архитектор": "Ivan Makogon, architect", "Конкурсный ролик · 1:06": "Competition video · 1:06", "Ролик": "Video", "Сертификат финалиста": "Finalist certificate", "Награда": "Award", "Павильон в сумерках, общий вид": "Pavilion at dusk, general view", "Horizon 2051 — контекст": "Horizon 2051 — context", "Scale IV — суперблоки и AI-управление": "Scale IV — superblocks and AI governance", "Афиша Metaverse Architecture Biennale, 2023": "Poster of the Metaverse Architecture Biennale, 2023", "Арочные формы и парящая скульптура над водой": "Arched forms and a floating sculpture above the water", "Колоннада с аватарами и кристаллическим облаком": "Colonnade with avatars and a crystalline cloud", "Изометрия сцены целиком": "Isometric view of the whole scene", "Титульный лист альбома": "Album title page", "Концепция": "Concept", "Проектирование для повседневного благополучия": "Designing for everyday wellbeing", "Принцип двора: тень, посадки и вода собирают микроклимат": "The courtyard principle: shade, planting and water build the microclimate", "Затенённый районный парк для повседневной жизни": "A shaded neighbourhood park for everyday life", "Две системы: проницаемая сеть затенения и Recovery Loop": "Two systems: a porous shade network and the Recovery Loop", "Как районный парк отвечает городским задачам Дубая": "How the neighbourhood park responds to Dubai's urban challenges", "Раздел: городской контекст": "Section: urban context", "Контекст и пользователи": "Context and users", "Контекст в радиусе километра: жильё, школа, сервисы, метро": "Context within a one-kilometre radius: housing, school, services, metro", "Возможности и ограничения участка": "Site opportunities and constraints", "Раздел: пользователи и сценарии": "Section: users and scenarios", "Пять групп пользователей задают бриф": "Five user groups define the brief", "Раздел: климатический анализ": "Section: climate analysis", "Климатический анализ": "Climate analysis", "Анализ инсоляции": "Solar exposure analysis", "Ветер и тепловой комфорт в четырёх сочетаниях": "Wind and thermal comfort in four combinations", "Климатический отклик: парк затенён неравномерно": "Climate response: the park is shaded unevenly", "Раздел: работа с ИИ": "Section: working with AI", "AI-процесс": "AI process", "Проверка человеком: как фильтровались результаты ИИ": "Human review: how AI results were filtered", "Раздел: мастер-план": "Section: master plan", "Мастер-план": "Master plan", "Итоговый мастер-план с легендой, 15 000 м²": "Final master plan with legend, 15,000 m²", "Зонирование программы: 11 функций": "Programme zoning: 11 functions", "Безбарьерный основной маршрут и второстепенные связи": "Barrier-free main route and secondary links", "Палитра озеленения: пальмы, широкие кроны, злаки": "Planting palette: palms, broad canopies, grasses", "Материалы и озеленение": "Materials and planting", "Материалы: перфорированный алюминий, GFRC, дерево": "Materials: perforated aluminium, GFRC, timber", "Бюджет реализации: 35 млн дирхамов, распределение и этапы": "Implementation budget: AED 35 million, allocation and phases", "Реализация и итог": "Implementation and outcome", "Итог: более прохладный и доступный районный парк": "Outcome: a cooler, more accessible neighbourhood park", "Bertha Village, Кипр": "Bertha Village, Cyprus", "жилой комплекс для пожилых людей · Кипр": "residential complex for older adults · Cyprus", "построено": "built", "построено · жилой комплекс": "built · residential complex", "последняя работа": "latest work", "Этот вариант домов заказчик прислал на адаптацию. Внешний образ был уже сформирован, и я вписывал в него новые планировки по техническому заданию: студии, одно-, двух- и трёхкомнатные квартиры. Рендеры этих домов тоже делал я.": "The client sent this version of the houses for adaptation. The exterior was already set, and I fitted new layouts into it according to the brief: studios, one-, two- and three-bedroom apartments. I also made the renders of these houses.", "В итоге мы убедили заказчика, что лучше разработать новые типологии домов, чем вписываться в старые контуры. Так получилась более ясная, унифицированная типология одно- и двухкомнатных квартир, которая лучше отвечала его техническому заданию. Из этого родилась идея минималистичных домов в таком стиле.": "In the end we convinced the client that it was better to develop new house typologies than to fit into the old outlines. This produced a clearer, unified typology of one- and two-bedroom apartments that better met the brief. The idea of minimalist houses in this style came out of that.", "Примеры рабочей документации, которую я разработал для жилого блока A.": "Examples of the working documentation I produced for residential block A.", "Кроме архитектурного раздела я выполнял раздел интерьеров. Для заказчика мы подготовили интерьеры в нескольких стилях, чтобы у него был выбор.": "Besides the architectural section, I did the interiors section. For the client we prepared interiors in several styles so that he would have a choice.", "Здесь я делал только рендеры и постобработку.": "Here I did only the renders and post-processing.", "<b>Bertha Village — жилой комплекс для пожилых людей на Кипре.</b> Проект посажен в естественный рельеф участка, с расчётом на приватность, доступность и визуальную связь с ландшафтом. В рамках проекта я занимался разработкой концепции и рабочей документации жилых модулей, включая планировочные решения, фасады и адаптацию зданий к сложному рельефу.": "<b>Bertha Village is a residential complex for older adults in Cyprus.</b> The project is set into the natural terrain of the site, planned for privacy, accessibility and a visual link with the landscape. On the project I developed the concept and working documentation of the residential modules, including planning solutions, elevations and the adaptation of the buildings to a difficult terrain.", "Поликлиника, Новосибирск": "Polyclinic, Novosibirsk", "медицинский центр · 4 эт. · 20 м": "medical centre · 4 floors · 20 m", "проект": "project", "медицинский центр": "medical centre", "Четырёхэтажный медицинский центр высотой 20 метров, без чердака. В составе кабинеты врачей разных специализаций, лаборатории, травматологическое и хирургическое отделения, административные помещения. Планировка подчинена отступам от границ участка и требованиям безопасности. Фасады простые, из современных материалов; цветовая схема подобрана под окружающую застройку Новосибирска.": "A four-storey medical centre 20 metres high, without an attic. It includes consulting rooms for various specialties, laboratories, trauma and surgery departments, and administrative spaces. The layout is shaped by setbacks from the plot boundaries and safety requirements. The facades are simple, in modern materials; the colour scheme is matched to the surrounding development of Novosibirsk.", "Школа на 22 класса": "22-classroom school", "образование · 3 эт. · 18 м": "education · 3 floors · 18 m", "образование": "education", "Трёхэтажная школа высотой 18 метров. Специализированные классы, научные лаборатории, спортивный и актовый залы, вспомогательные и административные помещения. Планировочная структура и формы здания подчинены градостроительным требованиям участка. Фасад — современные материалы и оттенки, подобранные к окружающей застройке.": "A three-storey school 18 metres high. Specialised classrooms, science laboratories, sports and assembly halls, and support and administrative spaces. The planning structure and form of the building follow the urban planning requirements of the site. The facade uses modern materials and shades chosen to suit the surrounding development.", "ЖК «Измайловский», Санкт-Петербург": "Izmailovsky residential complex, Saint Petersburg", "жилой дом с подземной автостоянкой · Futura Architects": "residential building with underground parking · Futura Architects", "строится": "under construction", "строится · рабочая документация": "under construction · working documentation", "Визуализации проекта с сайта застройщика, Группы ЛСР.": "Project renders from the developer's website, LSR Group.", "Примеры рабочей документации раздела АР, которую я разработал в Futura Architects: маркировочные планы, разрезы, сечения по стенам, узлы кровли и балконов.": "Examples of the AR section working documentation I produced at Futura Architects: marking plans, sections, wall sections, roof and balcony details.", "Фотографии хода строительства с сайта ЛСР, 2026 год.": "Construction progress photos from the LSR website, 2026.", "<b>ЖК «Измайловский» — многоквартирный жилой дом со встроенно-пристроенной подземной автостоянкой на улице Егорова в Санкт-Петербурге, застройщик — Группа ЛСР.</b> Проект я разрабатывал в архитектурной мастерской Futura Architects: рабочая документация раздела АР, 2022 год. Дом строится, сдача запланирована на IV квартал 2027 года.": "<b>The Izmailovsky residential complex is an apartment building with integrated and attached underground parking on Yegorova Street in Saint Petersburg; the developer is LSR Group.</b> I developed the project at the Futura Architects studio: working documentation of the AR section, 2022. The building is under construction, with handover planned for Q4 2027.", "Складской комплекс, Подмосковье": "Warehouse complex, Moscow Region", "склад с навесами · 1 эт. · 6 м · бюро «Уникум»": "warehouse with canopies · 1 floor · 6 m · Unikum bureau", "концепция": "concept", "концепция · складской комплекс": "concept · warehouse complex", "Визуализации выполнил визуализатор бюро.": "The renders were made by the bureau's visualiser.", "Листы из альбома концептуальных решений: фасады, план и разрез.": "Sheets from the concept solutions album: elevations, plan and section.", "<b>Складской комплекс в Одинцовском городском округе Московской области.</b> Одноэтажное здание 16,4 × 12,5 м высотой 6 м с открытым и закрытым навесами на участке 800 м². Концепцию я разработал в бюро «Уникум» как ведущий архитектор: объёмно-планировочные решения, фасады, схема генплана. Визуализации делал другой специалист бюро.": "<b>A warehouse complex in the Odintsovo urban district of Moscow Region.</b> A single-storey building of 16.4 × 12.5 m, 6 m high, with open and enclosed canopies on an 800 m² site. I developed the concept at the Unikum bureau as lead architect: space-planning solutions, elevations, site plan diagram. The renders were made by another specialist at the bureau.", "Падел-центр «Падел Мания»": "Padel Mania padel centre", "спортивный комплекс · 6 кортов · 5 вариантов · бюро «Уникум»": "sports complex · 6 courts · 5 options · Unikum bureau", "эскизный проект": "schematic design", "эскизный проект · спортивный комплекс": "schematic design · sports complex", "Для заказчика бюро подготовило пять вариантов объёма над одним планом. Визуализации выполнил визуализатор бюро.": "For the client the bureau prepared five volume options over a single plan. The renders were made by the bureau's visualiser.", "Первый этаж: ресепшн с гардеробом и магазином, раздевалки, кафе и зал на шесть падел-кортов с инвентарной и медпунктом.": "Ground floor: reception with cloakroom and shop, changing rooms, a cafe and a hall for six padel courts with an equipment room and a first-aid room.", "<b>Эскизный проект спортивного комплекса для падел-тенниса.</b> Зал на шесть кортов, ресепшн с магазином, раздевалки и кафе; на втором этаже — офисы, второе кафе и раздевалки тренеров; общая площадь — 3315 м². Бюро «Уникум» предложило заказчику пять вариантов объёма над одним планом: от деревянного каркаса до тентовой и воздухоопорной оболочек. Я вёл проект как ведущий архитектор; визуализации делал другой специалист бюро.": "<b>Schematic design of a sports complex for padel tennis.</b> A six-court hall, reception with a shop, changing rooms and a cafe; on the second floor — offices, a second cafe and coaches' changing rooms; total area 3,315 m². The Unikum bureau offered the client five volume options over a single plan: from a timber frame to tent and air-supported shells. I led the project as lead architect; the renders were made by another specialist at the bureau.", "Safa Climate Commons, Дубай": "Safa Climate Commons, Dubai", "конкурс Dubai Municipality · парк 15 000 м²": "Dubai Municipality competition · 15,000 m² park", "конкурс · Dubai AI Park": "competition · Dubai AI Park", "в соавторстве": "co-authored", "<b>Safa Climate Commons</b> — конкурсное предложение для Al Safa Park 2 в Дубае: районный парк площадью 15 000 м², концепция и предварительный проект. Dubai Municipality AI Park Design Challenge — конкурс муниципалитета Дубая, где искусственный интеллект нужно было применить как вспомогательный инструмент анализа и проверки решений, а не как замену проектировщику. Призовой фонд 200 000 дирхамов; первое место получает возможность довести проект до пилотного парка.<br><br>Парк собран как последовательность связанных микроклиматов. Его держат две системы: Porous Shade Network — проницаемая сеть затенения, которая смягчает солнце, не закрывая ландшафт, и Recovery Loop — непрерывный безбарьерный маршрут, связывающий пальмовый оазис, заглублённые дворы, приподнятые деки, лужайки и общественные зоны от раннего утра до вечера. Перфорированные экраны по мотивам машрабии фильтруют свет, сохраняют просматриваемость и дают меняющийся рисунок тени.<br><br>В основе — климатический анализ: инсоляция, ветер и тепловой комфорт, разобранный в четырёх сочетаниях солнца, тени и ветрозащиты. Парк затенён неравномерно: каждое пространство получает свой баланс кроны, растительности и открытости в зависимости от экспозиции, функции и времени использования.<br><br>ИИ применялся на исследовательской части: генерация альтернативных планировочных и объёмных решений, сверка их с границами участка, геометрией мастер-плана и данными симуляций. В проект попадали только варианты, прошедшие эту проверку — итоговая геометрия и все архитектурные решения приняты человеком.<br><br>Работа выполнена <b>в соавторстве с Полиной Носиковой</b>. Результаты конкурса на момент публикации не объявлены.": "<b>Safa Climate Commons</b> is a competition entry for Al Safa Park 2 in Dubai: a 15,000 m² neighbourhood park, concept and preliminary design. The Dubai Municipality AI Park Design Challenge is a Dubai Municipality competition in which artificial intelligence was to be used as a supporting tool for analysing and testing solutions, not as a replacement for the designer. The prize fund is AED 200,000; first place gets the chance to take the project to a pilot park.<br><br>The park is assembled as a sequence of connected microclimates. It is held together by two systems: the Porous Shade Network, a permeable shading network that softens the sun without closing off the landscape, and the Recovery Loop, a continuous barrier-free route linking the palm oasis, sunken courtyards, raised decks, lawns and public areas from early morning to evening. Perforated screens inspired by mashrabiya filter the light, keep views open and cast a changing pattern of shade.<br><br>It is built on climate analysis: solar exposure, wind and thermal comfort, examined in four combinations of sun, shade and wind protection. The park is shaded unevenly: each space gets its own balance of canopy, planting and openness depending on exposure, function and time of use.<br><br>AI was used in the research stage: generating alternative layout and massing options and checking them against the site boundaries, the master plan geometry and simulation data. Only options that passed this check entered the project; the final geometry and all architectural decisions were made by a human.<br><br>The work was done <b>in collaboration with Polina Nosikova</b>. The competition results had not been announced at the time of publication.", "конкурс · AIxBiomimicry": "competition · AIxBiomimicry", "«Biota» построена на трёх принципах. Кристаллическая форма взята от костной структуры птиц и делает объём лёгким. Внешний фасад по мотивам медузы пропускает естественный свет. Внутри биолюминесценция: эффект погружения в светящийся подводный мир. В основе всего биомимикрия; в составе комплекса музей природы и мультимедийный центр.<br><br>Публикация: <a href='https://archi.ru/russia/99822/priroda-podsoznatelnoe-i-master-plan' target='_blank' rel='noopener'>Архи.ру, «Биомимикрия, подсознательное и мастер-план»</a>": "“Biota” is built on three principles. The crystalline form is taken from the bone structure of birds and makes the volume light. The outer facade, inspired by a jellyfish, lets in natural light. Inside is bioluminescence: the effect of immersion in a glowing underwater world. Biomimicry underlies everything; the complex includes a nature museum and a multimedia centre.<br><br>Publication: <a href='https://archi.ru/russia/99822/priroda-podsoznatelnoe-i-master-plan' target='_blank' rel='noopener'>Archi.ru, “Biomimicry, the Subconscious and the Master Plan”</a>", "исследование · 8 планшетов": "research · 8 boards", "исследование": "research", "Аналитическое исследование адаптации Барселоны к середине века: климат, суперблоки и управление городом через цифрового двойника. Разбор построен по масштабам — от тела человека до планетарного уровня.": "An analytical study of Barcelona's adaptation to mid-century: climate, superblocks and city management through a digital twin. The study is organised by scale — from the human body to the planetary level.", "конкурс SPACE10 · Regenerative Futures": "SPACE10 competition · Regenerative Futures", "конкурс · SPACE10": "competition · SPACE10", "Конкурсный проект симбиотического города. Дома и общественные пространства построены из экологически чистых материалов и работают на возобновляемой энергии, с технологиями экономии воды и системами управления отходами.<br><br>Зелёные зоны, гидропоника и вертикальное озеленение дают продовольственную независимость. Жители делят ресурсы и обмениваются данными и технологиями.": "A competition project for a symbiotic city. Houses and public spaces are built from eco-friendly materials and run on renewable energy, with water-saving technologies and waste management systems.<br><br>Green areas, hydroponics and vertical greening provide food independence. Residents share resources and exchange data and technologies.", "конкурс · Metaverse Biennale": "competition · Metaverse Biennale", "Проект сделан вместе с бюро Space Lane для первой архитектурной биеннале в метавселенной, <b>Metaverse Architecture Biennale «Presence of the Future»</b>. Она прошла онлайн с 21 сентября по 6 октября 2023 года: павильоны стояли на платформах Decentraland и W3rlds, организаторы — Dearch Space, Metancy и W3rlds.<br><br>«Hall of Eclipse» — метафора метавселенных. В мире «Ephemeral Stream» можно погрузиться в медитативный оазис, побродить по библиотеке мыслей и заблудиться в облаке мечтаний. В центральной вселенной, исследуя таинственные пространства среди облаков и гладких форм, каждый завершает своё медитативное путешествие и взаимодействует с этим миром.<br><br>Ссылки: <a href='https://archi.ru/russia/98985/sny-o-vselennoi' target='_blank' rel='noopener'>Архи.ру, «Сны о вселенной»</a> · <a href='https://metaversearchbiennale.com/' target='_blank' rel='noopener'>сайт биеннале</a> · <a href='https://www.archdaily.com/1006995/the-first-metaverse-architecture-biennale' target='_blank' rel='noopener'>ArchDaily</a> · <a href='https://decentraland.org/blog/announcements/the-ultimate-guide-to-metaverse-architecture-biennale-23' target='_blank' rel='noopener'>гид Decentraland</a>": "The project was made together with the Space Lane bureau for the first architecture biennale in the metaverse, the <b>Metaverse Architecture Biennale “Presence of the Future”</b>. It ran online from 21 September to 6 October 2023: the pavilions stood on the Decentraland and W3rlds platforms, organised by Dearch Space, Metancy and W3rlds.<br><br>“Hall of Eclipse” is a metaphor for the metaverses. In the “Ephemeral Stream” world one can immerse oneself in a meditative oasis, wander through a library of thoughts and get lost in a cloud of dreams. In the central universe, exploring mysterious spaces among clouds and smooth forms, each visitor completes their meditative journey and interacts with this world.<br><br>Links: <a href='https://archi.ru/russia/98985/sny-o-vselennoi' target='_blank' rel='noopener'>Archi.ru, “Dreams of the Universe”</a> · <a href='https://metaversearchbiennale.com/' target='_blank' rel='noopener'>biennale website</a> · <a href='https://www.archdaily.com/1006995/the-first-metaverse-architecture-biennale' target='_blank' rel='noopener'>ArchDaily</a> · <a href='https://decentraland.org/blog/announcements/the-ultimate-guide-to-metaverse-architecture-biennale-23' target='_blank' rel='noopener'>Decentraland guide</a>", "конкурс AI-видео · UABBHK 2025": "AI video competition · UABBHK 2025", "финалист": "finalist", "конкурс · финалист": "competition · finalist", "шортлист": "shortlist", "<b>Hetao Vision: Innovative AI Video Competition</b> — конкурс в рамках Гонконг-Шэньчжэньской биеннале урбанистики и архитектуры 2025 (UABBHK) с темой TECHFORMANCE: архитектура как перформанс в эпоху AI. Организаторы — Hong Kong Institute of Architects Biennale Foundation и Shenzhen Biennale Foundation, жюри из Гонконга и Шэньчжэня.<br><br>Участникам предлагалось средствами AI показать будущее Хэтао — зоны научно-технического сотрудничества Шэньчжэня и Гонконга, построенной на принципе «одна река, два берега».<br><br>Работа вошла в шортлист: сертификат финалиста в категории Open Group. Отобранные ролики публично показывали в Hetao Science and Technology Innovation Centre в феврале 2026 года.": "<b>Hetao Vision: Innovative AI Video Competition</b> is a competition within the 2025 Hong Kong–Shenzhen Biennale of Urbanism and Architecture (UABBHK) on the theme TECHFORMANCE: architecture as performance in the age of AI. Organisers are the Hong Kong Institute of Architects Biennale Foundation and the Shenzhen Biennale Foundation, with a jury from Hong Kong and Shenzhen.<br><br>Participants were asked to use AI to show the future of Hetao, the Shenzhen–Hong Kong science and technology cooperation zone built on the principle of “one river, two banks”.<br><br>The work was shortlisted: finalist certificate in the Open Group category. Selected videos were shown publicly at the Hetao Science and Technology Innovation Centre in February 2026.", "конкурс · АРХ Москва": "competition · DigitalArt ArchMoscow", "Монохромные композиции: бетон, вода и свет в монументальном пространстве.": "Monochrome compositions: concrete, water and light in a monumental space.", "торговый комплекс · для бюро": "retail complex · for a firm", "рендер для бюро": "render for a firm", "Торговый комплекс в Дубае. Я делал только архитектурную визуализацию.": "A retail complex in Dubai. I did only the architectural visualisation.", "Эхо Табахмеле": "Echo of Tabakhmela", "рендер для бюро · инсталляции": "render for a firm · installations", "«Эхо Табахмеле» — коммерческий арт-проект в духе Burning Man: коллекция инсталляций и площадок в Табахмеле на стыке искусства, технологий и сообщества. Рендеры показывают идею каждой инсталляции: возрождение, взаимодействие, эксперимент.": "“Echo of Tabakhmela” is a commercial art project in the spirit of Burning Man: a collection of installations and venues in Tabakhmela at the intersection of art, technology and community. The renders show the idea of each installation: rebirth, interaction, experiment.", "Крым, прибрежный комплекс": "Crimea, coastal complex", "видео · для бюро": "video · for a firm", "рендер для бюро · видео": "render for a firm · video", "Отельный комплекс в Крыму с апартаментами и коммерческими помещениями. Я делал только архитектурную визуализацию, а из рендеров потом собрал этот ролик.": "A hotel complex in Crimea with apartments and commercial spaces. I did only the architectural visualisation, and later assembled this video from the renders.", " — кадр ": " — frame ", "Уменьшить": "Zoom out", "Предыдущий слайд": "Previous slide", "Следующий слайд": "Next slide", "Кадр ": "Frame ", " из ": " of ", "Открыть слайд ": "Open slide ", " во весь экран": " full screen", "Читать полностью": "Read more"};
+  var LANG = (function(){
+    var q = (location.search.match(/[?&]lang=(en|ru)/) || [])[1];
+    try { if(q) localStorage.setItem("lang", q); else q = localStorage.getItem("lang"); } catch(e){}
+    return q === "en" ? "en" : "ru";
+  })();
+  document.documentElement.lang = LANG;
+  function tr(s){
+    if(LANG !== "en" || typeof s !== "string" || !/[А-Яа-яЁё]/.test(s)) return s;
+    var k = EN[s];
+    if(k == null) k = EN[s.replace(/\s+/g, " ").trim()];
+    return k == null ? s : k;
+  }
+  // the markup written in the page: its text nodes and the attributes people read
+  function trMarkup(root){
+    if(LANG !== "en") return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), node, nodes = [];
+    while((node = w.nextNode())) nodes.push(node);
+    nodes.forEach(function(t){
+      var v = t.nodeValue, key = v.replace(/\s+/g, " ").trim();
+      if(!key || !/[А-Яа-яЁё]/.test(key) || EN[key] == null) return;
+      var lead = v.match(/^\s*/)[0], tail = v.match(/\s*$/)[0];
+      t.nodeValue = lead + EN[key] + tail;
+    });
+    root.querySelectorAll("[alt],[title],[aria-label],[placeholder],meta[content]").forEach(function(e){
+      ["alt", "title", "aria-label", "placeholder", "content"].forEach(function(a){ var v = e.getAttribute(a); if(v) e.setAttribute(a, tr(v)); });
+    });
+  }
+  // the switch: the page again in the other language
+  (function(){
+    var sw = document.querySelector("[data-lang-switch]");
+    if(!sw) return;
+    var other = LANG === "en" ? "ru" : "en";
+    sw.textContent = other.toUpperCase();
+    sw.setAttribute("lang", other);
+    sw.setAttribute("aria-label", other === "en" ? "English version" : "Русская версия");
+    sw.href = "?lang=" + other + location.hash;
+    sw.addEventListener("click", function(e){
+      e.preventDefault();
+      try { localStorage.setItem("lang", other); } catch(err){}
+      location.search = "?lang=" + other;
+    });
+  })();
+
   // images ship as files next to the page, not as inline data
   function src(id){ return "assets/img/" + id + ".webp"; }
 
@@ -586,152 +636,152 @@
   function im(id,kind,cap,series){ return {i:id, k:kind||"render", c:cap||"", s:series||""}; }
 
   var CL = [
-    im("cl-01","render","Общий вид, зимние сумерки","Рендеры"),
-    im("cl-02","render","Двор, вечернее освещение","Рендеры"),
-    im("cl-03","render","Коридор входной группы","Рендеры"),
-    im("cl-04","render","Зал ожидания","Рендеры"),
-    im("cl-05","render","Кабинет врача","Рендеры"),
-    im("cl-06","render","Кабинет, зона приёма","Рендеры"),
-    im("cl-07","render","Фасад со стороны двора","Рендеры"),
-    im("cl-08","render","Холл, навигация","Рендеры"),
-    im("cl-09","render","Входная группа","Рендеры"),
-    im("cl-10","render","Коридор отделения","Рендеры"),
-    im("cl-11","plan","План 1 этажа","Планы"),
-    im("cl-12","plan","План 2 этажа","Планы"),
-    im("cl-13","plan","План подземного этажа","Планы")
+    im("cl-01","render",tr("Общий вид, зимние сумерки"),tr("Рендеры")),
+    im("cl-02","render",tr("Двор, вечернее освещение"),tr("Рендеры")),
+    im("cl-03","render",tr("Коридор входной группы"),tr("Рендеры")),
+    im("cl-04","render",tr("Зал ожидания"),tr("Рендеры")),
+    im("cl-05","render",tr("Кабинет врача"),tr("Рендеры")),
+    im("cl-06","render",tr("Кабинет, зона приёма"),tr("Рендеры")),
+    im("cl-07","render",tr("Фасад со стороны двора"),tr("Рендеры")),
+    im("cl-08","render",tr("Холл, навигация"),tr("Рендеры")),
+    im("cl-09","render",tr("Входная группа"),tr("Рендеры")),
+    im("cl-10","render",tr("Коридор отделения"),tr("Рендеры")),
+    im("cl-11","plan",tr("План 1 этажа"),tr("Планы")),
+    im("cl-12","plan",tr("План 2 этажа"),tr("Планы")),
+    im("cl-13","plan",tr("План подземного этажа"),tr("Планы"))
   ];
 
-  var BI = [im("bi-01","poster","Конкурсный планшет")];
-  var biCaps = {2:"Интерьер, ветвящаяся структура",3:"Панорама куполов на закате",4:"Комплекс над водой",
-                13:"Интерьер, биолюминесценция",14:"Фронтальный вид",15:"Общий вид на фоне города"};
+  var BI = [im("bi-01","poster",tr("Конкурсный планшет"))];
+  var biCaps = {2:tr("Интерьер, ветвящаяся структура"),3:tr("Панорама куполов на закате"),4:tr("Комплекс над водой"),
+                13:tr("Интерьер, биолюминесценция"),14:tr("Фронтальный вид"),15:tr("Общий вид на фоне города")};
   for(var n=2;n<=26;n++){
     var id="bi-"+(n<10?"0":"")+n;
     BI.push(im(id,"render",biCaps[n]||""));
   }
 
   var SC = [
-    im("sc-03","render","Главный фасад, вечернее солнце"),
-    im("sc-02","render","Входная группа"),
-    im("sc-01","render","Общий вид со двора"),
-    im("sc-04","render","Дворовый фасад"),
-    im("sc-05","render","Фрагмент фасада")
+    im("sc-03","render",tr("Главный фасад, вечернее солнце")),
+    im("sc-02","render",tr("Входная группа")),
+    im("sc-01","render",tr("Общий вид со двора")),
+    im("sc-04","render",tr("Дворовый фасад")),
+    im("sc-05","render",tr("Фрагмент фасада"))
   ];
 
   var IZ = [
-    im("iz-01","render","Общий вид со двора, Троице-Измайловский собор за домом","Визуализации"),
-    im("iz-02","render","Двор и подъезд к подземной автостоянке","Визуализации"),
-    im("iz-03","render","Двор на закате","Визуализации"),
-    im("iz-04","render","Вид с высоты: дом в историческом квартале","Визуализации"),
-    im("iz-05","render","Терраса на кровле, вид на собор","Визуализации"),
-    im("iz-06","plan","Маркировочный план подземной автостоянки на отм. −4,690","Рабочая документация, АР"),
-    im("iz-07","plan","Маркировочный план первого этажа на отм. 0,000 с экспликацией помещений","Рабочая документация, АР"),
-    im("iz-08","plan","Разрезы 1-1 и 2-2","Рабочая документация, АР"),
-    im("iz-09","plan","Сечения по стенам, фрагменты стен, М 1:50","Рабочая документация, АР"),
-    im("iz-10","plan","Узлы и сечения по кровле, М 1:10–1:25","Рабочая документация, АР"),
-    im("iz-11","plan","Сечения по балконам, узлы","Рабочая документация, АР"),
-    im("iz-12","render","Июль 2026","Ход строительства"),
-    im("iz-13","render","Август 2026","Ход строительства"),
-    im("iz-14","render","Сентябрь 2026","Ход строительства")
+    im("iz-01","render",tr("Общий вид со двора, Троице-Измайловский собор за домом"),tr("Визуализации")),
+    im("iz-02","render",tr("Двор и подъезд к подземной автостоянке"),tr("Визуализации")),
+    im("iz-03","render",tr("Двор на закате"),tr("Визуализации")),
+    im("iz-04","render",tr("Вид с высоты: дом в историческом квартале"),tr("Визуализации")),
+    im("iz-05","render",tr("Терраса на кровле, вид на собор"),tr("Визуализации")),
+    im("iz-06","plan",tr("Маркировочный план подземной автостоянки на отм. −4,690"),tr("Рабочая документация, АР")),
+    im("iz-07","plan",tr("Маркировочный план первого этажа на отм. 0,000 с экспликацией помещений"),tr("Рабочая документация, АР")),
+    im("iz-08","plan",tr("Разрезы 1-1 и 2-2"),tr("Рабочая документация, АР")),
+    im("iz-09","plan",tr("Сечения по стенам, фрагменты стен, М 1:50"),tr("Рабочая документация, АР")),
+    im("iz-10","plan",tr("Узлы и сечения по кровле, М 1:10–1:25"),tr("Рабочая документация, АР")),
+    im("iz-11","plan",tr("Сечения по балконам, узлы"),tr("Рабочая документация, АР")),
+    im("iz-12","render",tr("Июль 2026"),tr("Ход строительства")),
+    im("iz-13","render",tr("Август 2026"),tr("Ход строительства")),
+    im("iz-14","render",tr("Сентябрь 2026"),tr("Ход строительства"))
   ];
 
   var WH = [
-    im("wh-01","render","Общий вид, торцевой фасад с витражом","Визуализации"),
-    im("wh-02","render","Вид с высоты: здание и навесы на участке","Визуализации"),
-    im("wh-03","render","Открытый навес вдоль проезда","Визуализации"),
-    im("wh-04","plan","Фасады в осях 1–7 и 7–1, М 1:100","Альбом концептуальных решений"),
-    im("wh-05","plan","План на отм. 0.000, М 1:200","Альбом концептуальных решений"),
-    im("wh-06","plan","Разрез 1-1, М 1:100","Альбом концептуальных решений")
+    im("wh-01","render",tr("Общий вид, торцевой фасад с витражом"),tr("Визуализации")),
+    im("wh-02","render",tr("Вид с высоты: здание и навесы на участке"),tr("Визуализации")),
+    im("wh-03","render",tr("Открытый навес вдоль проезда"),tr("Визуализации")),
+    im("wh-04","plan",tr("Фасады в осях 1–7 и 7–1, М 1:100"),tr("Альбом концептуальных решений")),
+    im("wh-05","plan",tr("План на отм. 0.000, М 1:200"),tr("Альбом концептуальных решений")),
+    im("wh-06","plan",tr("Разрез 1-1, М 1:100"),tr("Альбом концептуальных решений"))
   ];
 
   var PD = [
-    im("pd-01","render","","Вариант 1. Деревянный каркас, 9 м"),
-    im("pd-02","render","","Вариант 1. Деревянный каркас, 9 м"),
-    im("pd-03","render","","Вариант 2. Каркасно-тентовый, 13 м"),
-    im("pd-04","render","","Вариант 2. Каркасно-тентовый, 13 м"),
-    im("pd-05","render","","Вариант 3. Тент активной формы, 8–23 м"),
-    im("pd-06","render","","Вариант 3. Тент активной формы, 8–23 м"),
-    im("pd-07","render","","Вариант 4. Воздухоопорная оболочка, 15 м"),
-    im("pd-08","render","","Вариант 4. Воздухоопорная оболочка, 15 м"),
-    im("pd-09","render","","Вариант 5. Деревянный каркас и скатная кровля, 8,5 м"),
-    im("pd-10","render","","Вариант 5. Деревянный каркас и скатная кровля, 8,5 м"),
-    im("pd-11","plan","План первого этажа на отм. 0.000, М 1:300","План")
+    im("pd-01","render","",tr("Вариант 1. Деревянный каркас, 9 м")),
+    im("pd-02","render","",tr("Вариант 1. Деревянный каркас, 9 м")),
+    im("pd-03","render","",tr("Вариант 2. Каркасно-тентовый, 13 м")),
+    im("pd-04","render","",tr("Вариант 2. Каркасно-тентовый, 13 м")),
+    im("pd-05","render","",tr("Вариант 3. Тент активной формы, 8–23 м")),
+    im("pd-06","render","",tr("Вариант 3. Тент активной формы, 8–23 м")),
+    im("pd-07","render","",tr("Вариант 4. Воздухоопорная оболочка, 15 м")),
+    im("pd-08","render","",tr("Вариант 4. Воздухоопорная оболочка, 15 м")),
+    im("pd-09","render","",tr("Вариант 5. Деревянный каркас и скатная кровля, 8,5 м")),
+    im("pd-10","render","",tr("Вариант 5. Деревянный каркас и скатная кровля, 8,5 м")),
+    im("pd-11","plan",tr("План первого этажа на отм. 0.000, М 1:300"),tr("План"))
   ];
 
   var BE = [
-    im("be-01","render","Первый вариант, общий вид","Первые варианты домов"),
-    im("be-02","render","Жилые объёмы на опорах, сумерки","Первые варианты домов"),
-    im("be-03","render","","Первые варианты домов"),
-    im("be-04","render","","Первые варианты домов"),
-    im("be-05","render","","Первые варианты домов"),
-    im("be-07","render","","Утверждённый вариант"),
-    im("be-08","render","","Утверждённый вариант"),
-    im("be-09","render","","Утверждённый вариант"),
-    im("be-06","render","Таунхаусы, нумерация из кортена","Утверждённый вариант"),
-    im("be-10","render","Проход между блоками, вид на горы","Утверждённый вариант"),
-    im("be-11","render","","Утверждённый вариант"),
-    im("be-28","plan","План первого этажа: мебель и сантехника, М 1:100","Чертежи, жилой блок A"),
-    im("be-29","plan","План второго этажа: мебель и сантехника, М 1:100","Чертежи, жилой блок A"),
-    im("be-33","plan","Разрез S-01, М 1:100","Чертежи, жилой блок A"),
-    im("be-34","plan","Разрез S-02, М 1:100","Чертежи, жилой блок A"),
-    im("be-35","plan","Фасады по осям 1–19 и 19–1, М 1:100","Чертежи, жилой блок A"),
-    im("be-37","plan","Фасады фрагментов, М 1:50","Чертежи, жилой блок A"),
-    im("be-43","render","Гостиная с открытой кухней","Интерьеры"),
-    im("be-44","render","Гостиная-столовая, обеденная группа у кухни","Интерьеры"),
-    im("be-45","render","Кухня-столовая с барной стойкой, панорамное окно на горы","Интерьеры"),
-    im("be-46","render","Кухня-гостиная вечером","Интерьеры"),
-    im("be-47","render","Спальня с реечной стеной","Интерьеры"),
-    im("be-48","render","Спальня с выходом на террасу","Интерьеры"),
-    im("be-49","render","Спальня со встроенным стеллажом","Интерьеры"),
-    im("be-50","render","Спальня с раздвижной перегородкой","Интерьеры"),
-    im("be-51","render","Спальня с настенным панно","Интерьеры"),
-    im("be-52","render","Спальня с гардеробной, вечерний вид","Интерьеры"),
-    im("be-12","render","Барная зона ресторана","Ресторан"),
-    im("be-13","render","","Ресторан"),
-    im("be-14","render","","Ресторан"),
-    im("be-15","render","","Ресторан"),
-    im("be-16","render","Обеденный зал на закате","Ресторан"),
-    im("be-17","render","","Ресторан"),
-    im("be-18","render","","Ресторан"),
-    im("be-19","render","","Ресторан")
+    im("be-01","render",tr("Первый вариант, общий вид"),tr("Первые варианты домов")),
+    im("be-02","render",tr("Жилые объёмы на опорах, сумерки"),tr("Первые варианты домов")),
+    im("be-03","render","",tr("Первые варианты домов")),
+    im("be-04","render","",tr("Первые варианты домов")),
+    im("be-05","render","",tr("Первые варианты домов")),
+    im("be-07","render","",tr("Утверждённый вариант")),
+    im("be-08","render","",tr("Утверждённый вариант")),
+    im("be-09","render","",tr("Утверждённый вариант")),
+    im("be-06","render",tr("Таунхаусы, нумерация из кортена"),tr("Утверждённый вариант")),
+    im("be-10","render",tr("Проход между блоками, вид на горы"),tr("Утверждённый вариант")),
+    im("be-11","render","",tr("Утверждённый вариант")),
+    im("be-28","plan",tr("План первого этажа: мебель и сантехника, М 1:100"),tr("Чертежи, жилой блок A")),
+    im("be-29","plan",tr("План второго этажа: мебель и сантехника, М 1:100"),tr("Чертежи, жилой блок A")),
+    im("be-33","plan",tr("Разрез S-01, М 1:100"),tr("Чертежи, жилой блок A")),
+    im("be-34","plan",tr("Разрез S-02, М 1:100"),tr("Чертежи, жилой блок A")),
+    im("be-35","plan",tr("Фасады по осям 1–19 и 19–1, М 1:100"),tr("Чертежи, жилой блок A")),
+    im("be-37","plan",tr("Фасады фрагментов, М 1:50"),tr("Чертежи, жилой блок A")),
+    im("be-43","render",tr("Гостиная с открытой кухней"),tr("Интерьеры")),
+    im("be-44","render",tr("Гостиная-столовая, обеденная группа у кухни"),tr("Интерьеры")),
+    im("be-45","render",tr("Кухня-столовая с барной стойкой, панорамное окно на горы"),tr("Интерьеры")),
+    im("be-46","render",tr("Кухня-гостиная вечером"),tr("Интерьеры")),
+    im("be-47","render",tr("Спальня с реечной стеной"),tr("Интерьеры")),
+    im("be-48","render",tr("Спальня с выходом на террасу"),tr("Интерьеры")),
+    im("be-49","render",tr("Спальня со встроенным стеллажом"),tr("Интерьеры")),
+    im("be-50","render",tr("Спальня с раздвижной перегородкой"),tr("Интерьеры")),
+    im("be-51","render",tr("Спальня с настенным панно"),tr("Интерьеры")),
+    im("be-52","render",tr("Спальня с гардеробной, вечерний вид"),tr("Интерьеры")),
+    im("be-12","render",tr("Барная зона ресторана"),tr("Ресторан")),
+    im("be-13","render","",tr("Ресторан")),
+    im("be-14","render","",tr("Ресторан")),
+    im("be-15","render","",tr("Ресторан")),
+    im("be-16","render",tr("Обеденный зал на закате"),tr("Ресторан")),
+    im("be-17","render","",tr("Ресторан")),
+    im("be-18","render","",tr("Ресторан")),
+    im("be-19","render","",tr("Ресторан"))
   ];
 
   var RF = [
-    im("rf-06","render","Городской парк, навесы-кроны"),
-    im("rf-07","render","Городской парк, сцена общения"),
-    im("rf-01","render","Жители симбиотического города"),
-    im("rf-02","render","Улица города будущего"),
-    im("rf-04","render","Общественное пространство"),
-    im("rf-05","render","Общественное пространство, ярус"),
-    im("rf-03","render","Интерьер квартиры")
+    im("rf-06","render",tr("Городской парк, навесы-кроны")),
+    im("rf-07","render",tr("Городской парк, сцена общения")),
+    im("rf-01","render",tr("Жители симбиотического города")),
+    im("rf-02","render",tr("Улица города будущего")),
+    im("rf-04","render",tr("Общественное пространство")),
+    im("rf-05","render",tr("Общественное пространство, ярус")),
+    im("rf-03","render",tr("Интерьер квартиры"))
   ];
 
   var AM = [
-    im("am-01","poster","Конкурсный планшет"),
-    im("am-02","poster","Конкурсный планшет"),
-    im("am-03","render","Небоскрёб, визуализация")
+    im("am-01","poster",tr("Конкурсный планшет")),
+    im("am-02","poster",tr("Конкурсный планшет")),
+    im("am-03","render",tr("Небоскрёб, визуализация"))
   ];
 
   var MV = [
-    im("mv-01","render","Главный вход, сумерки"),
-    im("mv-05","render","Панорама фасада на закате"),
-    im("mv-02","render","Фрагмент галереи"),
-    im("mv-03","render","Общий вид"),
-    im("mv-04","render","Вечернее освещение")
+    im("mv-01","render",tr("Главный вход, сумерки")),
+    im("mv-05","render",tr("Панорама фасада на закате")),
+    im("mv-02","render",tr("Фрагмент галереи")),
+    im("mv-03","render",tr("Общий вид")),
+    im("mv-04","render",tr("Вечернее освещение"))
   ];
 
-  var KR = [im("kr-01","video","Ролик · 1280×720 · 21 с")];
+  var KR = [im("kr-01","video",tr("Ролик · 1280×720 · 21 с"))];
 
   var BIO = {
-    lead: "Архитектор с 15-летним опытом проектирования. Последние несколько лет активно занимаюсь применением AI, computational design и автоматизации в архитектуре.",
+    lead: tr("Архитектор с 15-летним опытом проектирования. Последние несколько лет активно занимаюсь применением AI, computational design и автоматизации в архитектуре."),
     paras: [
-      "Проектировал жилые комплексы, медицинские и общественные здания, малоэтажные объекты. Работал как с концепциями, так и с рабочей документацией и координацией проекта.",
-      "Работаю с LLM и мультимодальными моделями, AI-агентами, Python, API, Rhino/Grasshopper и GIS. Использую AI для исследований, анализа информации и пространственных данных, разработки скриптов, визуализации и автоматизации отдельных этапов архитектурного проектирования.",
-      "Развиваю собственный проект Mood2Shop — AI-сервис для архитекторов и дизайнеров, который по изображению или мудборду ищет реальные товары у локальных поставщиков, проверяет результаты и формирует структурированный отчёт. В проекте занимаюсь концепцией и логикой продукта, проектированием многоэтапного AI-пайплайна, прототипированием, тестированием и развитием алгоритмов.",
-      "Вёл интенсивы по применению AI в архитектуре на образовательной платформе «АртБродский»."
+      tr("Проектировал жилые комплексы, медицинские и общественные здания, малоэтажные объекты. Работал как с концепциями, так и с рабочей документацией и координацией проекта."),
+      tr("Работаю с LLM и мультимодальными моделями, AI-агентами, Python, API, Rhino/Grasshopper и GIS. Использую AI для исследований, анализа информации и пространственных данных, разработки скриптов, визуализации и автоматизации отдельных этапов архитектурного проектирования."),
+      tr("Развиваю собственный проект Mood2Shop — AI-сервис для архитекторов и дизайнеров, который по изображению или мудборду ищет реальные товары у локальных поставщиков, проверяет результаты и формирует структурированный отчёт. В проекте занимаюсь концепцией и логикой продукта, проектированием многоэтапного AI-пайплайна, прототипированием, тестированием и развитием алгоритмов."),
+      tr("Вёл интенсивы по применению AI в архитектуре на образовательной платформе «АртБродский».")
     ],
     links: [
       {href:"https://t.me/makvanser", label:"Telegram — @makvanser", kind:"primary"},
-      {href:"https://t.me/ai_architecture_prompt", label:"Канал — AI Architecture Prompt", kind:"ghost"},
+      {href:"https://t.me/ai_architecture_prompt", label:tr("Канал — AI Architecture Prompt"), kind:"ghost"},
       {href:"mailto:makvanser@gmail.com", label:"makvanser@gmail.com", kind:"ghost"}
     ]
   };
@@ -741,12 +791,12 @@
     var fig = el("div", "ab-portrait imgph");
     var im2 = document.createElement("img");
     im2.src = src("portrait");
-    im2.alt = "Иван Макогон, архитектор";
+    im2.alt = tr("Иван Макогон, архитектор");
     im2.loading = "lazy";
     fig.appendChild(im2);
 
     var body = el("div", "ab-body");
-    body.appendChild(el("h2", "ab-h", opts.heading || "Об авторе"));
+    body.appendChild(el("h2", "ab-h", opts.heading || tr("Об авторе")));
     body.appendChild(el("p", "ab-lead", BIO.lead));
     BIO.paras.forEach(function(t){ body.appendChild(el("p", "ab-p", t)); });
 
@@ -755,7 +805,7 @@
       var a = document.createElement("a");
       a.href = l.href;
       a.className = "ab-btn " + l.kind;
-      a.textContent = l.label;
+      a.textContent = tr(l.label);
       if(l.href.indexOf("http") === 0){ a.target = "_blank"; a.rel = "noopener"; }
       links.appendChild(a);
     });
@@ -766,153 +816,153 @@
   }
 
   var HT = [
-    im("ht-01","video","Конкурсный ролик · 1:06","Ролик"),
-    im("ht-02","poster","Сертификат финалиста","Награда")
+    im("ht-01","video",tr("Конкурсный ролик · 1:06"),tr("Ролик")),
+    im("ht-02","poster",tr("Сертификат финалиста"),tr("Награда"))
   ];
 
   var ET = [];
   for(var e=1;e<=10;e++) ET.push(im("et-"+(e<10?"0":"")+e,"render",""));
-  ET[0].c = "Павильон в сумерках, общий вид";
+  ET[0].c = tr("Павильон в сумерках, общий вид");
 
   var BA = [
-    im("ba-01","poster","Horizon 2051 — контекст"),
+    im("ba-01","poster",tr("Horizon 2051 — контекст")),
     im("ba-02","poster",""),
     im("ba-03","poster",""),
     im("ba-04","poster",""),
-    im("ba-05","poster","Scale IV — суперблоки и AI-управление"),
+    im("ba-05","poster",tr("Scale IV — суперблоки и AI-управление")),
     im("ba-06","poster",""),
     im("ba-07","poster",""),
     im("ba-08","poster","")
   ];
 
   var EC = [
-    im("ec-04","poster","Афиша Metaverse Architecture Biennale, 2023"),
-    im("ec-01","render","Арочные формы и парящая скульптура над водой"),
-    im("ec-02","render","Колоннада с аватарами и кристаллическим облаком"),
-    im("ec-03","render","Изометрия сцены целиком")
+    im("ec-04","poster",tr("Афиша Metaverse Architecture Biennale, 2023")),
+    im("ec-01","render",tr("Арочные формы и парящая скульптура над водой")),
+    im("ec-02","render",tr("Колоннада с аватарами и кристаллическим облаком")),
+    im("ec-03","render",tr("Изометрия сцены целиком"))
   ];
 
   var SF = [
-    im("sf-01","slide","Титульный лист альбома","Концепция"),
-    im("sf-02","slide","Проектирование для повседневного благополучия","Концепция"),
-    im("sf-03","slide","Принцип двора: тень, посадки и вода собирают микроклимат","Концепция"),
-    im("sf-04","slide","Затенённый районный парк для повседневной жизни","Концепция"),
-    im("sf-05","slide","Две системы: проницаемая сеть затенения и Recovery Loop","Концепция"),
-    im("sf-06","slide","Как районный парк отвечает городским задачам Дубая","Концепция"),
-    im("sf-07","slide","Раздел: городской контекст","Контекст и пользователи"),
-    im("sf-08","slide","Контекст в радиусе километра: жильё, школа, сервисы, метро","Контекст и пользователи"),
-    im("sf-09","slide","Возможности и ограничения участка","Контекст и пользователи"),
-    im("sf-10","slide","Раздел: пользователи и сценарии","Контекст и пользователи"),
-    im("sf-11","slide","Пять групп пользователей задают бриф","Контекст и пользователи"),
-    im("sf-12","slide","","Контекст и пользователи"),
-    im("sf-13","slide","Раздел: климатический анализ","Климатический анализ"),
-    im("sf-14","slide","Анализ инсоляции","Климатический анализ"),
-    im("sf-15","slide","Ветер и тепловой комфорт в четырёх сочетаниях","Климатический анализ"),
-    im("sf-16","slide","Климатический отклик: парк затенён неравномерно","Климатический анализ"),
-    im("sf-17","slide","Раздел: работа с ИИ","AI-процесс"),
-    im("sf-18","slide","","AI-процесс"),
-    im("sf-19","slide","","AI-процесс"),
-    im("sf-20","slide","Проверка человеком: как фильтровались результаты ИИ","AI-процесс"),
-    im("sf-21","slide","Раздел: мастер-план","Мастер-план"),
-    im("sf-22","slide","Итоговый мастер-план с легендой, 15 000 м²","Мастер-план"),
-    im("sf-23","slide","Зонирование программы: 11 функций","Мастер-план"),
-    im("sf-24","slide","Безбарьерный основной маршрут и второстепенные связи","Мастер-план"),
-    im("sf-25","slide","Палитра озеленения: пальмы, широкие кроны, злаки","Материалы и озеленение"),
-    im("sf-26","slide","","Материалы и озеленение"),
-    im("sf-27","slide","Материалы: перфорированный алюминий, GFRC, дерево","Материалы и озеленение"),
-    im("sf-28","slide","Бюджет реализации: 35 млн дирхамов, распределение и этапы","Реализация и итог"),
-    im("sf-29","slide","Итог: более прохладный и доступный районный парк","Реализация и итог"),
-    im("sf-30","slide","","Реализация и итог")
+    im("sf-01","slide",tr("Титульный лист альбома"),tr("Концепция")),
+    im("sf-02","slide",tr("Проектирование для повседневного благополучия"),tr("Концепция")),
+    im("sf-03","slide",tr("Принцип двора: тень, посадки и вода собирают микроклимат"),tr("Концепция")),
+    im("sf-04","slide",tr("Затенённый районный парк для повседневной жизни"),tr("Концепция")),
+    im("sf-05","slide",tr("Две системы: проницаемая сеть затенения и Recovery Loop"),tr("Концепция")),
+    im("sf-06","slide",tr("Как районный парк отвечает городским задачам Дубая"),tr("Концепция")),
+    im("sf-07","slide",tr("Раздел: городской контекст"),tr("Контекст и пользователи")),
+    im("sf-08","slide",tr("Контекст в радиусе километра: жильё, школа, сервисы, метро"),tr("Контекст и пользователи")),
+    im("sf-09","slide",tr("Возможности и ограничения участка"),tr("Контекст и пользователи")),
+    im("sf-10","slide",tr("Раздел: пользователи и сценарии"),tr("Контекст и пользователи")),
+    im("sf-11","slide",tr("Пять групп пользователей задают бриф"),tr("Контекст и пользователи")),
+    im("sf-12","slide","",tr("Контекст и пользователи")),
+    im("sf-13","slide",tr("Раздел: климатический анализ"),tr("Климатический анализ")),
+    im("sf-14","slide",tr("Анализ инсоляции"),tr("Климатический анализ")),
+    im("sf-15","slide",tr("Ветер и тепловой комфорт в четырёх сочетаниях"),tr("Климатический анализ")),
+    im("sf-16","slide",tr("Климатический отклик: парк затенён неравномерно"),tr("Климатический анализ")),
+    im("sf-17","slide",tr("Раздел: работа с ИИ"),tr("AI-процесс")),
+    im("sf-18","slide","",tr("AI-процесс")),
+    im("sf-19","slide","",tr("AI-процесс")),
+    im("sf-20","slide",tr("Проверка человеком: как фильтровались результаты ИИ"),tr("AI-процесс")),
+    im("sf-21","slide",tr("Раздел: мастер-план"),tr("Мастер-план")),
+    im("sf-22","slide",tr("Итоговый мастер-план с легендой, 15 000 м²"),tr("Мастер-план")),
+    im("sf-23","slide",tr("Зонирование программы: 11 функций"),tr("Мастер-план")),
+    im("sf-24","slide",tr("Безбарьерный основной маршрут и второстепенные связи"),tr("Мастер-план")),
+    im("sf-25","slide",tr("Палитра озеленения: пальмы, широкие кроны, злаки"),tr("Материалы и озеленение")),
+    im("sf-26","slide","",tr("Материалы и озеленение")),
+    im("sf-27","slide",tr("Материалы: перфорированный алюминий, GFRC, дерево"),tr("Материалы и озеленение")),
+    im("sf-28","slide",tr("Бюджет реализации: 35 млн дирхамов, распределение и этапы"),tr("Реализация и итог")),
+    im("sf-29","slide",tr("Итог: более прохладный и доступный районный парк"),tr("Реализация и итог")),
+    im("sf-30","slide","",tr("Реализация и итог"))
   ];
 
   var PROJECTS = [
-    {id:"bertha", y:[2025,2026], ratio:"1.6", code:"PRJ–01", num:"01", t:"Bertha Village, Кипр", meta:"жилой комплекс для пожилых людей · Кипр",
-     group:"practice", cat:"built", tag:"построено", catLabel:"построено · жилой комплекс",
-     lead:true, leadNote:"последняя работа",
+    {id:"bertha", y:[2025,2026], ratio:"1.6", code:"PRJ–01", num:"01", t:tr("Bertha Village, Кипр"), meta:tr("жилой комплекс для пожилых людей · Кипр"),
+     group:"practice", cat:"built", tag:tr("построено"), catLabel:tr("построено · жилой комплекс"),
+     lead:true, leadNote:tr("последняя работа"),
      notes:{
-       "Первые варианты домов":"Этот вариант домов заказчик прислал на адаптацию. Внешний образ был уже сформирован, и я вписывал в него новые планировки по техническому заданию: студии, одно-, двух- и трёхкомнатные квартиры. Рендеры этих домов тоже делал я.",
-       "Утверждённый вариант":"В итоге мы убедили заказчика, что лучше разработать новые типологии домов, чем вписываться в старые контуры. Так получилась более ясная, унифицированная типология одно- и двухкомнатных квартир, которая лучше отвечала его техническому заданию. Из этого родилась идея минималистичных домов в таком стиле.",
-       "Чертежи, жилой блок A":"Примеры рабочей документации, которую я разработал для жилого блока A.",
-       "Интерьеры":"Кроме архитектурного раздела я выполнял раздел интерьеров. Для заказчика мы подготовили интерьеры в нескольких стилях, чтобы у него был выбор.",
-       "Ресторан":"Здесь я делал только рендеры и постобработку."
+       "Первые варианты домов":tr("Этот вариант домов заказчик прислал на адаптацию. Внешний образ был уже сформирован, и я вписывал в него новые планировки по техническому заданию: студии, одно-, двух- и трёхкомнатные квартиры. Рендеры этих домов тоже делал я."),
+       "Утверждённый вариант":tr("В итоге мы убедили заказчика, что лучше разработать новые типологии домов, чем вписываться в старые контуры. Так получилась более ясная, унифицированная типология одно- и двухкомнатных квартир, которая лучше отвечала его техническому заданию. Из этого родилась идея минималистичных домов в таком стиле."),
+       "Чертежи, жилой блок A":tr("Примеры рабочей документации, которую я разработал для жилого блока A."),
+       "Интерьеры":tr("Кроме архитектурного раздела я выполнял раздел интерьеров. Для заказчика мы подготовили интерьеры в нескольких стилях, чтобы у него был выбор."),
+       "Ресторан":tr("Здесь я делал только рендеры и постобработку.")
      },
-     desc:"<b>Bertha Village — жилой комплекс для пожилых людей на Кипре.</b> Проект посажен в естественный рельеф участка, с расчётом на приватность, доступность и визуальную связь с ландшафтом. В рамках проекта я занимался разработкой концепции и рабочей документации жилых модулей, включая планировочные решения, фасады и адаптацию зданий к сложному рельефу.",
+     desc:tr("<b>Bertha Village — жилой комплекс для пожилых людей на Кипре.</b> Проект посажен в естественный рельеф участка, с расчётом на приватность, доступность и визуальную связь с ландшафтом. В рамках проекта я занимался разработкой концепции и рабочей документации жилых модулей, включая планировочные решения, фасады и адаптацию зданий к сложному рельефу."),
      imgs:BE},
-    {id:"clinic", y:[2020], ratio:"1.78", code:"PRJ–02", num:"02", t:"Поликлиника, Новосибирск", meta:"медицинский центр · 4 эт. · 20 м",
-     group:"practice", cat:"built", tag:"проект", catLabel:"медицинский центр",
-     desc:"Четырёхэтажный медицинский центр высотой 20 метров, без чердака. В составе кабинеты врачей разных специализаций, лаборатории, травматологическое и хирургическое отделения, административные помещения. Планировка подчинена отступам от границ участка и требованиям безопасности. Фасады простые, из современных материалов; цветовая схема подобрана под окружающую застройку Новосибирска.",
+    {id:"clinic", y:[2020], ratio:"1.78", code:"PRJ–02", num:"02", t:tr("Поликлиника, Новосибирск"), meta:tr("медицинский центр · 4 эт. · 20 м"),
+     group:"practice", cat:"built", tag:tr("проект"), catLabel:tr("медицинский центр"),
+     desc:tr("Четырёхэтажный медицинский центр высотой 20 метров, без чердака. В составе кабинеты врачей разных специализаций, лаборатории, травматологическое и хирургическое отделения, административные помещения. Планировка подчинена отступам от границ участка и требованиям безопасности. Фасады простые, из современных материалов; цветовая схема подобрана под окружающую застройку Новосибирска."),
      imgs:CL},
-    {id:"school", y:[2020], ratio:"1.6", code:"PRJ–03", num:"03", t:"Школа на 22 класса", meta:"образование · 3 эт. · 18 м",
-     group:"practice", cat:"built", tag:"проект", catLabel:"образование",
-     desc:"Трёхэтажная школа высотой 18 метров. Специализированные классы, научные лаборатории, спортивный и актовый залы, вспомогательные и административные помещения. Планировочная структура и формы здания подчинены градостроительным требованиям участка. Фасад — современные материалы и оттенки, подобранные к окружающей застройке.",
+    {id:"school", y:[2020], ratio:"1.6", code:"PRJ–03", num:"03", t:tr("Школа на 22 класса"), meta:tr("образование · 3 эт. · 18 м"),
+     group:"practice", cat:"built", tag:tr("проект"), catLabel:tr("образование"),
+     desc:tr("Трёхэтажная школа высотой 18 метров. Специализированные классы, научные лаборатории, спортивный и актовый залы, вспомогательные и административные помещения. Планировочная структура и формы здания подчинены градостроительным требованиям участка. Фасад — современные материалы и оттенки, подобранные к окружающей застройке."),
      imgs:SC},
-    {id:"izmailovsky", y:[2022], ratio:"1.6", code:"PRJ–14", num:"14", t:"ЖК «Измайловский», Санкт-Петербург", meta:"жилой дом с подземной автостоянкой · Futura Architects",
-     group:"practice", cat:"built", tag:"строится", catLabel:"строится · рабочая документация",
+    {id:"izmailovsky", y:[2022], ratio:"1.6", code:"PRJ–14", num:"14", t:tr("ЖК «Измайловский», Санкт-Петербург"), meta:tr("жилой дом с подземной автостоянкой · Futura Architects"),
+     group:"practice", cat:"built", tag:tr("строится"), catLabel:tr("строится · рабочая документация"),
      notes:{
-       "Визуализации":"Визуализации проекта с сайта застройщика, Группы ЛСР.",
-       "Рабочая документация, АР":"Примеры рабочей документации раздела АР, которую я разработал в Futura Architects: маркировочные планы, разрезы, сечения по стенам, узлы кровли и балконов.",
-       "Ход строительства":"Фотографии хода строительства с сайта ЛСР, 2026 год."
+       "Визуализации":tr("Визуализации проекта с сайта застройщика, Группы ЛСР."),
+       "Рабочая документация, АР":tr("Примеры рабочей документации раздела АР, которую я разработал в Futura Architects: маркировочные планы, разрезы, сечения по стенам, узлы кровли и балконов."),
+       "Ход строительства":tr("Фотографии хода строительства с сайта ЛСР, 2026 год.")
      },
-     desc:"<b>ЖК «Измайловский» — многоквартирный жилой дом со встроенно-пристроенной подземной автостоянкой на улице Егорова в Санкт-Петербурге, застройщик — Группа ЛСР.</b> Проект я разрабатывал в архитектурной мастерской Futura Architects: рабочая документация раздела АР, 2022 год. Дом строится, сдача запланирована на IV квартал 2027 года.",
+     desc:tr("<b>ЖК «Измайловский» — многоквартирный жилой дом со встроенно-пристроенной подземной автостоянкой на улице Егорова в Санкт-Петербурге, застройщик — Группа ЛСР.</b> Проект я разрабатывал в архитектурной мастерской Futura Architects: рабочая документация раздела АР, 2022 год. Дом строится, сдача запланирована на IV квартал 2027 года."),
      imgs:IZ},
-    {id:"warehouse", y:[2024], ratio:"1.78", code:"PRJ–15", num:"15", t:"Складской комплекс, Подмосковье", meta:"склад с навесами · 1 эт. · 6 м · бюро «Уникум»",
-     group:"practice", cat:"built", tag:"концепция", catLabel:"концепция · складской комплекс",
+    {id:"warehouse", y:[2024], ratio:"1.78", code:"PRJ–15", num:"15", t:tr("Складской комплекс, Подмосковье"), meta:tr("склад с навесами · 1 эт. · 6 м · бюро «Уникум»"),
+     group:"practice", cat:"built", tag:tr("концепция"), catLabel:tr("концепция · складской комплекс"),
      notes:{
-       "Визуализации":"Визуализации выполнил визуализатор бюро.",
-       "Альбом концептуальных решений":"Листы из альбома концептуальных решений: фасады, план и разрез."
+       "Визуализации":tr("Визуализации выполнил визуализатор бюро."),
+       "Альбом концептуальных решений":tr("Листы из альбома концептуальных решений: фасады, план и разрез.")
      },
-     desc:"<b>Складской комплекс в Одинцовском городском округе Московской области.</b> Одноэтажное здание 16,4 × 12,5 м высотой 6 м с открытым и закрытым навесами на участке 800 м². Концепцию я разработал в бюро «Уникум» как ведущий архитектор: объёмно-планировочные решения, фасады, схема генплана. Визуализации делал другой специалист бюро.",
+     desc:tr("<b>Складской комплекс в Одинцовском городском округе Московской области.</b> Одноэтажное здание 16,4 × 12,5 м высотой 6 м с открытым и закрытым навесами на участке 800 м². Концепцию я разработал в бюро «Уникум» как ведущий архитектор: объёмно-планировочные решения, фасады, схема генплана. Визуализации делал другой специалист бюро."),
      imgs:WH},
-    {id:"padel", y:[2024], ratio:"1.78", code:"PRJ–16", num:"16", t:"Падел-центр «Падел Мания»", meta:"спортивный комплекс · 6 кортов · 5 вариантов · бюро «Уникум»",
-     group:"practice", cat:"built", tag:"эскизный проект", catLabel:"эскизный проект · спортивный комплекс",
+    {id:"padel", y:[2024], ratio:"1.78", code:"PRJ–16", num:"16", t:tr("Падел-центр «Падел Мания»"), meta:tr("спортивный комплекс · 6 кортов · 5 вариантов · бюро «Уникум»"),
+     group:"practice", cat:"built", tag:tr("эскизный проект"), catLabel:tr("эскизный проект · спортивный комплекс"),
      notes:{
-       "Вариант 1. Деревянный каркас, 9 м":"Для заказчика бюро подготовило пять вариантов объёма над одним планом. Визуализации выполнил визуализатор бюро.",
-       "План":"Первый этаж: ресепшн с гардеробом и магазином, раздевалки, кафе и зал на шесть падел-кортов с инвентарной и медпунктом."
+       "Вариант 1. Деревянный каркас, 9 м":tr("Для заказчика бюро подготовило пять вариантов объёма над одним планом. Визуализации выполнил визуализатор бюро."),
+       "План":tr("Первый этаж: ресепшн с гардеробом и магазином, раздевалки, кафе и зал на шесть падел-кортов с инвентарной и медпунктом.")
      },
-     desc:"<b>Эскизный проект спортивного комплекса для падел-тенниса.</b> Зал на шесть кортов, ресепшн с магазином, раздевалки и кафе; на втором этаже — офисы, второе кафе и раздевалки тренеров; общая площадь — 3315 м². Бюро «Уникум» предложило заказчику пять вариантов объёма над одним планом: от деревянного каркаса до тентовой и воздухоопорной оболочек. Я вёл проект как ведущий архитектор; визуализации делал другой специалист бюро.",
+     desc:tr("<b>Эскизный проект спортивного комплекса для падел-тенниса.</b> Зал на шесть кортов, ресепшн с магазином, раздевалки и кафе; на втором этаже — офисы, второе кафе и раздевалки тренеров; общая площадь — 3315 м². Бюро «Уникум» предложило заказчику пять вариантов объёма над одним планом: от деревянного каркаса до тентовой и воздухоопорной оболочек. Я вёл проект как ведущий архитектор; визуализации делал другой специалист бюро."),
      imgs:PD},
 
-    {id:"safa", cover:"sf-aerial", y:[2026], ratio:"1.78", code:"PRJ–13", num:"13", t:"Safa Climate Commons, Дубай", meta:"конкурс Dubai Municipality · парк 15 000 м²",
-     group:"competition", cat:"competition", tag:"конкурс · Dubai AI Park", catLabel:"конкурс · Dubai AI Park",
-     co:true, coNote:"в соавторстве",
-     desc:"<b>Safa Climate Commons</b> — конкурсное предложение для Al Safa Park 2 в Дубае: районный парк площадью 15 000 м², концепция и предварительный проект. Dubai Municipality AI Park Design Challenge — конкурс муниципалитета Дубая, где искусственный интеллект нужно было применить как вспомогательный инструмент анализа и проверки решений, а не как замену проектировщику. Призовой фонд 200 000 дирхамов; первое место получает возможность довести проект до пилотного парка.<br><br>Парк собран как последовательность связанных микроклиматов. Его держат две системы: Porous Shade Network — проницаемая сеть затенения, которая смягчает солнце, не закрывая ландшафт, и Recovery Loop — непрерывный безбарьерный маршрут, связывающий пальмовый оазис, заглублённые дворы, приподнятые деки, лужайки и общественные зоны от раннего утра до вечера. Перфорированные экраны по мотивам машрабии фильтруют свет, сохраняют просматриваемость и дают меняющийся рисунок тени.<br><br>В основе — климатический анализ: инсоляция, ветер и тепловой комфорт, разобранный в четырёх сочетаниях солнца, тени и ветрозащиты. Парк затенён неравномерно: каждое пространство получает свой баланс кроны, растительности и открытости в зависимости от экспозиции, функции и времени использования.<br><br>ИИ применялся на исследовательской части: генерация альтернативных планировочных и объёмных решений, сверка их с границами участка, геометрией мастер-плана и данными симуляций. В проект попадали только варианты, прошедшие эту проверку — итоговая геометрия и все архитектурные решения приняты человеком.<br><br>Работа выполнена <b>в соавторстве с Полиной Носиковой</b>. Результаты конкурса на момент публикации не объявлены.",
+    {id:"safa", cover:"sf-aerial", y:[2026], ratio:"1.78", code:"PRJ–13", num:"13", t:tr("Safa Climate Commons, Дубай"), meta:tr("конкурс Dubai Municipality · парк 15 000 м²"),
+     group:"competition", cat:"competition", tag:tr("конкурс · Dubai AI Park"), catLabel:tr("конкурс · Dubai AI Park"),
+     co:true, coNote:tr("в соавторстве"),
+     desc:tr("<b>Safa Climate Commons</b> — конкурсное предложение для Al Safa Park 2 в Дубае: районный парк площадью 15 000 м², концепция и предварительный проект. Dubai Municipality AI Park Design Challenge — конкурс муниципалитета Дубая, где искусственный интеллект нужно было применить как вспомогательный инструмент анализа и проверки решений, а не как замену проектировщику. Призовой фонд 200 000 дирхамов; первое место получает возможность довести проект до пилотного парка.<br><br>Парк собран как последовательность связанных микроклиматов. Его держат две системы: Porous Shade Network — проницаемая сеть затенения, которая смягчает солнце, не закрывая ландшафт, и Recovery Loop — непрерывный безбарьерный маршрут, связывающий пальмовый оазис, заглублённые дворы, приподнятые деки, лужайки и общественные зоны от раннего утра до вечера. Перфорированные экраны по мотивам машрабии фильтруют свет, сохраняют просматриваемость и дают меняющийся рисунок тени.<br><br>В основе — климатический анализ: инсоляция, ветер и тепловой комфорт, разобранный в четырёх сочетаниях солнца, тени и ветрозащиты. Парк затенён неравномерно: каждое пространство получает свой баланс кроны, растительности и открытости в зависимости от экспозиции, функции и времени использования.<br><br>ИИ применялся на исследовательской части: генерация альтернативных планировочных и объёмных решений, сверка их с границами участка, геометрией мастер-плана и данными симуляций. В проект попадали только варианты, прошедшие эту проверку — итоговая геометрия и все архитектурные решения приняты человеком.<br><br>Работа выполнена <b>в соавторстве с Полиной Носиковой</b>. Результаты конкурса на момент публикации не объявлены."),
      imgs:SF},
     {id:"biota", y:[2023], ratio:"1.78", code:"PRJ–04", num:"04", t:"Biota", meta:"AIxBiomimicry",
-     group:"competition", cat:"competition", tag:"конкурс · AIxBiomimicry", catLabel:"конкурс · AIxBiomimicry",
-     desc:"«Biota» построена на трёх принципах. Кристаллическая форма взята от костной структуры птиц и делает объём лёгким. Внешний фасад по мотивам медузы пропускает естественный свет. Внутри биолюминесценция: эффект погружения в светящийся подводный мир. В основе всего биомимикрия; в составе комплекса музей природы и мультимедийный центр.<br><br>Публикация: <a href='https://archi.ru/russia/99822/priroda-podsoznatelnoe-i-master-plan' target='_blank' rel='noopener'>Архи.ру, «Биомимикрия, подсознательное и мастер-план»</a>",
+     group:"competition", cat:"competition", tag:tr("конкурс · AIxBiomimicry"), catLabel:tr("конкурс · AIxBiomimicry"),
+     desc:tr("«Biota» построена на трёх принципах. Кристаллическая форма взята от костной структуры птиц и делает объём лёгким. Внешний фасад по мотивам медузы пропускает естественный свет. Внутри биолюминесценция: эффект погружения в светящийся подводный мир. В основе всего биомимикрия; в составе комплекса музей природы и мультимедийный центр.<br><br>Публикация: <a href='https://archi.ru/russia/99822/priroda-podsoznatelnoe-i-master-plan' target='_blank' rel='noopener'>Архи.ру, «Биомимикрия, подсознательное и мастер-план»</a>"),
      imgs:BI},
-    {id:"barcelona", y:[2026], ratio:"1", code:"PRJ–05", num:"05", t:"Barcelona 2051", meta:"исследование · 8 планшетов",
-     group:"competition", cat:"competition", tag:"исследование", catLabel:"исследование",
-     desc:"Аналитическое исследование адаптации Барселоны к середине века: климат, суперблоки и управление городом через цифрового двойника. Разбор построен по масштабам — от тела человека до планетарного уровня.",
+    {id:"barcelona", y:[2026], ratio:"1", code:"PRJ–05", num:"05", t:"Barcelona 2051", meta:tr("исследование · 8 планшетов"),
+     group:"competition", cat:"competition", tag:tr("исследование"), catLabel:tr("исследование"),
+     desc:tr("Аналитическое исследование адаптации Барселоны к середине века: климат, суперблоки и управление городом через цифрового двойника. Разбор построен по масштабам — от тела человека до планетарного уровня."),
      imgs:BA},
-    {id:"regen", y:[2023], ratio:"1.78", code:"PRJ–06", num:"06", t:"EcoSynergy Haven", meta:"конкурс SPACE10 · Regenerative Futures",
-     group:"competition", cat:"competition", tag:"конкурс · SPACE10", catLabel:"конкурс · SPACE10",
-     desc:"Конкурсный проект симбиотического города. Дома и общественные пространства построены из экологически чистых материалов и работают на возобновляемой энергии, с технологиями экономии воды и системами управления отходами.<br><br>Зелёные зоны, гидропоника и вертикальное озеленение дают продовольственную независимость. Жители делят ресурсы и обмениваются данными и технологиями.",
+    {id:"regen", y:[2023], ratio:"1.78", code:"PRJ–06", num:"06", t:"EcoSynergy Haven", meta:tr("конкурс SPACE10 · Regenerative Futures"),
+     group:"competition", cat:"competition", tag:tr("конкурс · SPACE10"), catLabel:tr("конкурс · SPACE10"),
+     desc:tr("Конкурсный проект симбиотического города. Дома и общественные пространства построены из экологически чистых материалов и работают на возобновляемой энергии, с технологиями экономии воды и системами управления отходами.<br><br>Зелёные зоны, гидропоника и вертикальное озеленение дают продовольственную независимость. Жители делят ресурсы и обмениваются данными и технологиями."),
      imgs:RF},
     {id:"eclipse", y:[2023], ratio:"1.4", code:"PRJ–07", num:"07", t:"Hall of Eclipse", meta:"Metaverse Architecture Biennale",
-     group:"competition", cat:"competition", tag:"конкурс · Metaverse Biennale", catLabel:"конкурс · Metaverse Biennale",
-     desc:"Проект сделан вместе с бюро Space Lane для первой архитектурной биеннале в метавселенной, <b>Metaverse Architecture Biennale «Presence of the Future»</b>. Она прошла онлайн с 21 сентября по 6 октября 2023 года: павильоны стояли на платформах Decentraland и W3rlds, организаторы — Dearch Space, Metancy и W3rlds.<br><br>«Hall of Eclipse» — метафора метавселенных. В мире «Ephemeral Stream» можно погрузиться в медитативный оазис, побродить по библиотеке мыслей и заблудиться в облаке мечтаний. В центральной вселенной, исследуя таинственные пространства среди облаков и гладких форм, каждый завершает своё медитативное путешествие и взаимодействует с этим миром.<br><br>Ссылки: <a href='https://archi.ru/russia/98985/sny-o-vselennoi' target='_blank' rel='noopener'>Архи.ру, «Сны о вселенной»</a> · <a href='https://metaversearchbiennale.com/' target='_blank' rel='noopener'>сайт биеннале</a> · <a href='https://www.archdaily.com/1006995/the-first-metaverse-architecture-biennale' target='_blank' rel='noopener'>ArchDaily</a> · <a href='https://decentraland.org/blog/announcements/the-ultimate-guide-to-metaverse-architecture-biennale-23' target='_blank' rel='noopener'>гид Decentraland</a>",
+     group:"competition", cat:"competition", tag:tr("конкурс · Metaverse Biennale"), catLabel:tr("конкурс · Metaverse Biennale"),
+     desc:tr("Проект сделан вместе с бюро Space Lane для первой архитектурной биеннале в метавселенной, <b>Metaverse Architecture Biennale «Presence of the Future»</b>. Она прошла онлайн с 21 сентября по 6 октября 2023 года: павильоны стояли на платформах Decentraland и W3rlds, организаторы — Dearch Space, Metancy и W3rlds.<br><br>«Hall of Eclipse» — метафора метавселенных. В мире «Ephemeral Stream» можно погрузиться в медитативный оазис, побродить по библиотеке мыслей и заблудиться в облаке мечтаний. В центральной вселенной, исследуя таинственные пространства среди облаков и гладких форм, каждый завершает своё медитативное путешествие и взаимодействует с этим миром.<br><br>Ссылки: <a href='https://archi.ru/russia/98985/sny-o-vselennoi' target='_blank' rel='noopener'>Архи.ру, «Сны о вселенной»</a> · <a href='https://metaversearchbiennale.com/' target='_blank' rel='noopener'>сайт биеннале</a> · <a href='https://www.archdaily.com/1006995/the-first-metaverse-architecture-biennale' target='_blank' rel='noopener'>ArchDaily</a> · <a href='https://decentraland.org/blog/announcements/the-ultimate-guide-to-metaverse-architecture-biennale-23' target='_blank' rel='noopener'>гид Decentraland</a>"),
      imgs:EC},
-    {id:"hetao", y:[2026], ratio:"1.4", code:"PRJ–08", num:"08", t:"Hetao Vision", meta:"конкурс AI-видео · UABBHK 2025",
-     group:"competition", cat:"competition", tag:"финалист", catLabel:"конкурс · финалист",
-     award:true, awardNote:"шортлист",
-     desc:"<b>Hetao Vision: Innovative AI Video Competition</b> — конкурс в рамках Гонконг-Шэньчжэньской биеннале урбанистики и архитектуры 2025 (UABBHK) с темой TECHFORMANCE: архитектура как перформанс в эпоху AI. Организаторы — Hong Kong Institute of Architects Biennale Foundation и Shenzhen Biennale Foundation, жюри из Гонконга и Шэньчжэня.<br><br>Участникам предлагалось средствами AI показать будущее Хэтао — зоны научно-технического сотрудничества Шэньчжэня и Гонконга, построенной на принципе «одна река, два берега».<br><br>Работа вошла в шортлист: сертификат финалиста в категории Open Group. Отобранные ролики публично показывали в Hetao Science and Technology Innovation Centre в феврале 2026 года.",
+    {id:"hetao", y:[2026], ratio:"1.4", code:"PRJ–08", num:"08", t:"Hetao Vision", meta:tr("конкурс AI-видео · UABBHK 2025"),
+     group:"competition", cat:"competition", tag:tr("финалист"), catLabel:tr("конкурс · финалист"),
+     award:true, awardNote:tr("шортлист"),
+     desc:tr("<b>Hetao Vision: Innovative AI Video Competition</b> — конкурс в рамках Гонконг-Шэньчжэньской биеннале урбанистики и архитектуры 2025 (UABBHK) с темой TECHFORMANCE: архитектура как перформанс в эпоху AI. Организаторы — Hong Kong Institute of Architects Biennale Foundation и Shenzhen Biennale Foundation, жюри из Гонконга и Шэньчжэня.<br><br>Участникам предлагалось средствами AI показать будущее Хэтао — зоны научно-технического сотрудничества Шэньчжэня и Гонконга, построенной на принципе «одна река, два берега».<br><br>Работа вошла в шортлист: сертификат финалиста в категории Open Group. Отобранные ролики публично показывали в Hetao Science and Technology Innovation Centre в феврале 2026 года."),
      imgs:HT},
-    {id:"archmoscow", y:[2025,2026], ratio:"0.62", code:"PRJ–09", num:"09", t:"DigitalArt ArchMoscow", meta:"конкурс · АРХ Москва",
-     group:"competition", cat:"competition", tag:"конкурс · АРХ Москва", catLabel:"конкурс · АРХ Москва",
-     desc:"Монохромные композиции: бетон, вода и свет в монументальном пространстве.",
+    {id:"archmoscow", y:[2025,2026], ratio:"0.62", code:"PRJ–09", num:"09", t:"DigitalArt ArchMoscow", meta:tr("конкурс · АРХ Москва"),
+     group:"competition", cat:"competition", tag:tr("конкурс · АРХ Москва"), catLabel:tr("конкурс · АРХ Москва"),
+     desc:tr("Монохромные композиции: бетон, вода и свет в монументальном пространстве."),
      imgs:AM},
-    {id:"mavridis", y:[2025], ratio:"1.78", code:"PRJ–10", num:"10", t:"Mavridis", meta:"торговый комплекс · для бюро",
-     group:"render", cat:"render", tag:"рендер для бюро", catLabel:"рендер для бюро",
-     desc:"Торговый комплекс в Дубае. Я делал только архитектурную визуализацию.",
+    {id:"mavridis", y:[2025], ratio:"1.78", code:"PRJ–10", num:"10", t:"Mavridis", meta:tr("торговый комплекс · для бюро"),
+     group:"render", cat:"render", tag:tr("рендер для бюро"), catLabel:tr("рендер для бюро"),
+     desc:tr("Торговый комплекс в Дубае. Я делал только архитектурную визуализацию."),
      imgs:MV},
-    {id:"echo", y:[2024], ratio:"1.7", code:"PRJ–11", num:"11", t:"Эхо Табахмеле", meta:"рендер для бюро · инсталляции",
-     group:"render", cat:"render", tag:"рендер для бюро", catLabel:"рендер для бюро",
-     desc:"«Эхо Табахмеле» — коммерческий арт-проект в духе Burning Man: коллекция инсталляций и площадок в Табахмеле на стыке искусства, технологий и сообщества. Рендеры показывают идею каждой инсталляции: возрождение, взаимодействие, эксперимент.",
+    {id:"echo", y:[2024], ratio:"1.7", code:"PRJ–11", num:"11", t:tr("Эхо Табахмеле"), meta:tr("рендер для бюро · инсталляции"),
+     group:"render", cat:"render", tag:tr("рендер для бюро"), catLabel:tr("рендер для бюро"),
+     desc:tr("«Эхо Табахмеле» — коммерческий арт-проект в духе Burning Man: коллекция инсталляций и площадок в Табахмеле на стыке искусства, технологий и сообщества. Рендеры показывают идею каждой инсталляции: возрождение, взаимодействие, эксперимент."),
      imgs:ET},
-    {id:"krym", y:[2025], ratio:"1.78", code:"PRJ–12", num:"12", t:"Крым, прибрежный комплекс", meta:"видео · для бюро",
-     group:"render", cat:"render", tag:"рендер для бюро · видео", catLabel:"рендер для бюро · видео",
-     desc:"Отельный комплекс в Крыму с апартаментами и коммерческими помещениями. Я делал только архитектурную визуализацию, а из рендеров потом собрал этот ролик.",
+    {id:"krym", y:[2025], ratio:"1.78", code:"PRJ–12", num:"12", t:tr("Крым, прибрежный комплекс"), meta:tr("видео · для бюро"),
+     group:"render", cat:"render", tag:tr("рендер для бюро · видео"), catLabel:tr("рендер для бюро · видео"),
+     desc:tr("Отельный комплекс в Крыму с апартаментами и коммерческими помещениями. Я делал только архитектурную визуализацию, а из рендеров потом собрал этот ролик."),
      imgs:KR}
   ];
 
@@ -922,6 +972,13 @@
     return y.length > 1 ? y[0] + "–" + String(y[1]).slice(2) : String(y[0]);
   }
 
+  // (the notes are keyed by the series name, which tr() already turned into English in the frames)
+  if(LANG === "en") PROJECTS.forEach(function(p){
+    if(!p.notes) return;
+    var n = {};
+    Object.keys(p.notes).forEach(function(k){ n[tr(k)] = p.notes[k]; });
+    p.notes = n;
+  });
   var byId = {};
   PROJECTS.forEach(function(p){ byId[p.id] = p; });
 
@@ -929,7 +986,7 @@
   function el(tag, cls, html){
     var e = document.createElement(tag);
     if(cls) e.className = cls;
-    if(html != null) e.innerHTML = html;
+    if(html != null) e.innerHTML = tr(html);
     return e;
   }
 
@@ -964,7 +1021,7 @@
       ltImg.hidden = false;
       ltImg.src = src(rec.i);
       ltImg.setAttribute("data-kind", rec.k);
-      ltImg.alt = rec.c || (p.t + " — кадр " + (ltState.i + 1));
+      ltImg.alt = rec.c || (p.t + tr(" — кадр ") + (ltState.i + 1));
     }
     // the title is context on a wide screen; an upright phone keeps only the counter
     ltIdx.textContent = "";
@@ -1036,7 +1093,7 @@
     ltImg.style.transform = zm.s === 1 ? "" : "translate(" + zm.x + "px," + zm.y + "px) scale(" + zm.s + ")";
     lt.classList.toggle("zoomed", zm.s > 1);
     ltZoomBtn.setAttribute("aria-pressed", zm.s > 1 ? "true" : "false");
-    ltZoomBtn.textContent = zm.s > 1 ? "Уменьшить" : "Увеличить";
+    ltZoomBtn.textContent = zm.s > 1 ? "Уменьшить" : tr("Увеличить");
   }
   // the picture may travel until its edge meets the edge of the stage, never further
   function zClamp(){
@@ -1172,8 +1229,8 @@
     var prev = el("button", "cs-nav cs-prev", ICON_PREV);
     var next = el("button", "cs-nav cs-next", ICON_NEXT);
     prev.type = "button"; next.type = "button";
-    prev.setAttribute("aria-label", "Предыдущий слайд");
-    next.setAttribute("aria-label", "Следующий слайд");
+    prev.setAttribute("aria-label", tr("Предыдущий слайд"));
+    next.setAttribute("aria-label", tr("Следующий слайд"));
     stage.appendChild(prev);
     stage.appendChild(next);
     // a single frame has nowhere to go
@@ -1198,7 +1255,7 @@
       var name = p.imgs[gi].s || "";
       if(last !== null && name !== last) t.className = "gap";
       last = name;
-      t.setAttribute("aria-label", "Кадр " + (i + 1) + " из " + idxs.length
+      t.setAttribute("aria-label", tr("Кадр ") + (i + 1) + tr(" из ") + idxs.length
         + (name ? " · " + name : ""));
       t.addEventListener("click", function(){ go(i); });
       ticks.appendChild(t);
@@ -1224,7 +1281,7 @@
         open.hidden = false;
         img.src = src(rec.i);
         img.setAttribute("data-kind", rec.k);
-        img.alt = rec.c || (p.t + " — кадр " + (cur + 1));
+        img.alt = rec.c || (p.t + tr(" — кадр ") + (cur + 1));
       }
       idx.textContent = pad(cur + 1) + " / " + pad(idxs.length);
       series.textContent = rec.s || "";
@@ -1237,7 +1294,7 @@
         var host = wrap.closest(".f-panel");
         if(host && host.getAttribute("data-open") === "true") host.style.maxHeight = host.scrollHeight + "px";
       }
-      open.setAttribute("aria-label", "Открыть слайд " + (cur + 1) + " во весь экран");
+      open.setAttribute("aria-label", tr("Открыть слайд ") + (cur + 1) + tr(" во весь экран"));
       tickBtns.forEach(function(t, i){
         if(i === cur) t.setAttribute("aria-current", "true");
         else t.removeAttribute("aria-current");
@@ -1316,7 +1373,7 @@
         var dEl = el("p", "f-desc", parts[0]);
         var rest = el("span", "f-desc-rest", "<br><br>" + parts.slice(1).join("<br><br>"));
         rest.hidden = true;
-        var more = el("button", "f-more", "Читать полностью");
+        var more = el("button", "f-more", tr("Читать полностью"));
         more.type = "button";
         more.addEventListener("click", function(){
           rest.hidden = false; more.remove();
@@ -1393,7 +1450,11 @@
 
 
 
-  aboutBlock(document.querySelector("[data-about]"), {heading: "Об авторе"});
+  aboutBlock(document.querySelector("[data-about]"), {heading: tr("Об авторе")});
+
+  trMarkup(document.body);
+  if(LANG === "en"){ document.title = tr(document.title); trMarkup(document.head); }
+
 })();
 </script>
 </body>
